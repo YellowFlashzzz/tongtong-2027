@@ -1725,18 +1725,38 @@
 
       init() {
         if (this.ready) {
-          if (this.ctx.state === "suspended") this.ctx.resume();
+          if (this.ctx && this.ctx.state !== "running") {
+            this.ctx.resume().catch(() => {});
+          }
           return;
         }
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         this.ctx = new AudioCtx();
+        if (this.ctx.state !== "running") {
+          this.ctx.resume().catch(() => {});
+        }
+        // iOS / WeChat WebView silent-buffer unlock
+        try {
+          const silentBuf = this.ctx.createBuffer(1, 1, 22050);
+          const silentSrc = this.ctx.createBufferSource();
+          silentSrc.buffer = silentBuf;
+          silentSrc.connect(this.ctx.destination);
+          silentSrc.start(0);
+        } catch (_) {}
+
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = state.isMuted ? 0 : 0.72;
+        this.masterGain.gain.value = state.isMuted ? 0 : 0.92;
+
+        // Gentle limiter so chords stay crystal-clear and loud on phone speakers
+        this.compressor = this.ctx.createDynamicsCompressor();
+        this.compressor.threshold.value = -10;
+        this.compressor.knee.value = 18;
+        this.compressor.ratio.value = 4;
 
         // Silky procedural cathedral/atelier reverb impulse
         const sampleRate = this.ctx.sampleRate;
-        const length = sampleRate * 2.2;
+        const length = sampleRate * 2.0;
         const impulse = this.ctx.createBuffer(2, length, sampleRate);
         for (let ch = 0; ch < 2; ch++) {
           const data = impulse.getChannelData(ch);
@@ -1750,35 +1770,39 @@
 
         const dryGain = this.ctx.createGain();
         const wetGain = this.ctx.createGain();
-        dryGain.gain.value = 0.78;
-        wetGain.gain.value = 0.36;
+        dryGain.gain.value = 0.85;
+        wetGain.gain.value = 0.34;
 
         this.inputBus = this.ctx.createGain();
         this.inputBus.connect(dryGain);
         this.inputBus.connect(this.reverbNode);
         this.reverbNode.connect(wetGain);
-        dryGain.connect(this.masterGain);
-        wetGain.connect(this.masterGain);
+        dryGain.connect(this.compressor);
+        wetGain.connect(this.compressor);
+        this.compressor.connect(this.masterGain);
         this.masterGain.connect(this.ctx.destination);
         this.ready = true;
       }
 
       setMuted(muted) {
         if (!this.masterGain || !this.ctx) return;
-        this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.72, this.ctx.currentTime, 0.06);
+        this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.92, this.ctx.currentTime, 0.06);
       }
 
       // Plucked steel music-box tine synthesis
       pluckTine(tineIndex, velocity = 0.8) {
         if (!this.ready || state.isMuted) return;
+        if (this.ctx.state !== "running") {
+          this.ctx.resume().catch(() => {});
+        }
         const freq = this.tineNotes[tineIndex];
         if (!freq) return;
         const now = this.ctx.currentTime;
 
         const noteGain = this.ctx.createGain();
         noteGain.gain.setValueAtTime(0.0001, now);
-        noteGain.gain.exponentialRampToValueAtTime(0.18 * velocity, now + 0.006);
-        noteGain.gain.exponentialRampToValueAtTime(0.045 * velocity, now + 0.34);
+        noteGain.gain.exponentialRampToValueAtTime(0.28 * velocity, now + 0.006);
+        noteGain.gain.exponentialRampToValueAtTime(0.072 * velocity, now + 0.34);
         noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
 
         // Fundamental sine
@@ -2683,7 +2707,18 @@
       muteIcon.textContent = state.isMuted ? "✕" : "♪";
       muteLabel.textContent = state.isMuted ? "已静音" : "原声开启";
       btnMute.classList.toggle("active", !state.isMuted);
+      if (!state.isMuted) {
+        audioEngine.playSparkleChime(true);
+      }
     });
+
+    // Global unlock for iOS Safari / WeChat WebView audio on first touch or click
+    function unlockAudioOnGesture() {
+      audioEngine.init();
+    }
+    window.addEventListener("touchstart", unlockAudioOnGesture, { passive: true });
+    window.addEventListener("touchend", unlockAudioOnGesture, { passive: true });
+    window.addEventListener("click", unlockAudioOnGesture, { passive: true });
 
     const btnAutoWind = document.getElementById("btn-auto-wind");
     const autoWindLabel = document.getElementById("auto-wind-label");
