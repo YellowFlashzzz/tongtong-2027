@@ -148,17 +148,38 @@
        ============================================ */
     .stage-wrapper {
       width: 100%;
-      perspective: 1150px;
+      perspective: 1350px;
       perspective-origin: 50% 50%;
       display: flex;
       justify-content: center;
     }
 
-    .shadowbox-frame {
+    .shadowbox-tilt {
       position: relative;
       width: 100%;
       max-width: 680px;
       aspect-ratio: 16 / 10.6;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    }
+
+    .shadowbox-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .shadowbox-flipper.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .shadowbox-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       border-radius: 18px;
       padding: 15px 15px 24px;
       background:
@@ -170,9 +191,181 @@
         inset 0 -3px 8px rgba(0, 0, 0, 0.65),
         0 0 var(--box-halo, 24px) rgba(255, 182, 92, var(--box-halo-alpha, 0.08));
       transform-style: preserve-3d;
-      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       transition: box-shadow 0.8s ease;
+    }
+
+    .shadowbox-frame.face-front {
       cursor: pointer;
+    }
+
+    .shadowbox-flipper.flipped .face-front {
+      pointer-events: none;
+    }
+
+    .shadowbox-frame.face-back {
+      transform: rotateY(180deg);
+      padding: 16px;
+      background:
+        radial-gradient(circle at 28% 50%, rgba(255, 198, 110, 0.09), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255, 232, 198, 0.015) 0px, rgba(255, 232, 198, 0.015) 2px, transparent 2px, transparent 9px),
+        linear-gradient(155deg, #2d1e1a 0%, #1c1312 52%, #130d0d 100%);
+      pointer-events: none;
+    }
+
+    .shadowbox-flipper.flipped .face-back {
+      pointer-events: auto;
+    }
+
+    /* Brass corner screws on backplate */
+    .brass-screw {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff0c6 0%, #c89649 58%, #6d4b18 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 244, 212, 0.5);
+      z-index: 5;
+    }
+    .brass-screw::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 2px;
+      right: 2px;
+      height: 1.3px;
+      background: #4e330e;
+      transform: translateY(-50%) rotate(32deg);
+    }
+    .brass-screw.tl { top: 10px; left: 10px; }
+    .brass-screw.tr { top: 10px; right: 10px; }
+    .brass-screw.tr::after { transform: translateY(-50%) rotate(-40deg); }
+    .brass-screw.bl { bottom: 10px; left: 10px; }
+    .brass-screw.bl::after { transform: translateY(-50%) rotate(65deg); }
+    .brass-screw.br { bottom: 10px; right: 10px; }
+    .brass-screw.br::after { transform: translateY(-50%) rotate(-18deg); }
+
+    .backplate-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      border: 1px solid rgba(244, 214, 148, 0.24);
+      background: rgba(11, 9, 13, 0.52);
+      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.78);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 40% 1fr;
+      gap: 16px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .gear-window {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 150px;
+      border-radius: 10px;
+      background:
+        radial-gradient(circle at 50% 50%, #241914 0%, #110c0d 72%, #090708 100%);
+      border: 1px solid rgba(244, 214, 148, 0.34);
+      box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.92),
+        0 0 18px rgba(255, 198, 110, 0.08);
+      overflow: hidden;
+    }
+
+    #gears-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .gear-window-tag {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: rgba(244, 214, 148, 0.72);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .back-certificate {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 214, 148, 0.32);
+      background:
+        linear-gradient(155deg, rgba(224, 182, 108, 0.14) 0%, rgba(120, 82, 34, 0.08) 55%, rgba(28, 20, 18, 0.35) 100%);
+      box-shadow: inset 0 0 0 3px rgba(244, 214, 148, 0.06);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .cert-serial {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--brass-bright);
+      opacity: 0.92;
+    }
+
+    .cert-title {
+      font-size: clamp(15px, 3vw, 19px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #fff4dd;
+      text-shadow: 0 1px 10px rgba(255, 206, 120, 0.28);
+    }
+
+    .cert-secret {
+      font-size: clamp(11.5px, 2.2vw, 13.5px);
+      line-height: 1.72;
+      color: #e9d9c2;
+      letter-spacing: 0.04em;
+    }
+
+    .cert-footer {
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cert-sign {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--brass-mid);
+    }
+
+    .btn-flip-back {
+      appearance: none;
+      border: 1px solid rgba(244, 214, 148, 0.45);
+      background: rgba(244, 214, 148, 0.14);
+      color: var(--brass-bright);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-flip-back:hover {
+      background: rgba(244, 214, 148, 0.26);
     }
 
     /* Decorative brass corner accents on wooden frame */
@@ -202,14 +395,15 @@
     .corner-brass.br::before { top: 0; left: 0; width: 14px; height: 2px; border-radius: 2px; }
     .corner-brass.br::after { top: 0; left: 0; width: 2px; height: 14px; border-radius: 2px; }
 
-    /* Engraved brass nameplate at bottom of frame */
+    /* Engraved brass nameplate at bottom of frame (clickable secret flip trigger!) */
     .brass-plaque {
       position: absolute;
       bottom: 4px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 2px 16px;
+      padding: 3px 18px;
       border-radius: 3px;
+      border: none;
       background: linear-gradient(180deg, #e7c47a 0%, #b5853d 55%, #8b6224 100%);
       box-shadow:
         0 1px 4px rgba(0, 0, 0, 0.7),
@@ -222,6 +416,25 @@
       text-shadow: 0 1px 0 rgba(255, 238, 195, 0.45);
       white-space: nowrap;
       z-index: 25;
+      cursor: pointer;
+      transition: filter 0.25s ease, box-shadow 0.4s ease;
+    }
+
+    .brass-plaque:hover {
+      filter: brightness(1.12);
+    }
+
+    .brass-plaque.secret-ready {
+      animation: plaqueGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes plaqueGlow {
+      0%, 100% {
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.7), 0 0 6px rgba(255, 212, 128, 0.25), inset 0 1px 0 rgba(255, 245, 214, 0.7);
+      }
+      50% {
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.7), 0 0 16px rgba(255, 218, 132, 0.78), inset 0 1px 0 rgba(255, 248, 224, 0.9);
+      }
     }
 
     /* Recessed shadowbox cavity */
@@ -939,10 +1152,47 @@
         font-size: 11px;
         padding: 5px 10px;
       }
-      .shadowbox-frame {
+      .shadowbox-tilt {
         aspect-ratio: 4 / 3.1;
+      }
+      .shadowbox-frame {
         padding: 10px 10px 20px;
         border-radius: 14px;
+      }
+      .shadowbox-frame.face-back {
+        padding: 10px;
+      }
+      .backplate-inner {
+        padding: 10px;
+        grid-template-columns: 36% 1fr;
+        gap: 10px;
+      }
+      .gear-window-tag {
+        font-size: 7px;
+        letter-spacing: 0.08em;
+        bottom: 5px;
+      }
+      .back-certificate {
+        padding: 8px 10px;
+        gap: 5px;
+      }
+      .cert-serial {
+        font-size: 8.5px;
+        letter-spacing: 0.14em;
+      }
+      .cert-title {
+        font-size: 13.5px;
+      }
+      .cert-secret {
+        font-size: 10.5px;
+        line-height: 1.52;
+      }
+      .cert-sign {
+        font-size: 9.5px;
+      }
+      .btn-flip-back {
+        font-size: 10px;
+        padding: 4px 8px;
       }
       .chapter-caption {
         padding: 7px 12px;
@@ -1020,9 +1270,12 @@
       </div>
     </header>
 
-    <!-- 3D Paper-Cut Shadowbox Stage -->
+    <!-- 3D Paper-Cut Shadowbox Stage (Flippable 180° to Reveal Brass Clockwork Backplate!) -->
     <section class="stage-wrapper">
-      <div class="shadowbox-frame" id="shadowbox-frame" title="移动鼠标或倾斜手机可观察立体纸雕景深；点击画框可放飞许愿星火">
+      <div class="shadowbox-tilt" id="shadowbox-frame">
+        <div class="shadowbox-flipper" id="shadowbox-flipper">
+          <!-- FRONT FACE: 7-Layer Paper-Cut Shadowbox -->
+          <div class="shadowbox-frame face-front" title="移动鼠标或倾斜手机可观察立体纸雕景深；点击画框放飞许愿星火；点击底部黄铜铭牌可翻转看盒背">
         <span class="corner-brass tl"></span>
         <span class="corner-brass tr"></span>
         <span class="corner-brass bl"></span>
@@ -1390,7 +1643,34 @@
           <div class="glass-vignette"></div>
         </div>
 
-        <div class="brass-plaque" id="brass-plaque">FOR TONGTONG · 2027 EDITION</div>
+        <button type="button" class="brass-plaque" id="brass-plaque" title="点击翻转八音盒背面">FOR TONGTONG · 2027 EDITION</button>
+          </div>
+
+          <!-- BACK FACE: Secret Brass Clockwork Mechanism & NO.001/001 Certificate -->
+          <div class="shadowbox-frame face-back" id="shadowbox-back">
+            <span class="brass-screw tl"></span>
+            <span class="brass-screw tr"></span>
+            <span class="brass-screw bl"></span>
+            <span class="brass-screw br"></span>
+
+            <div class="backplate-inner">
+              <div class="gear-window" title="八音盒背面黄铜咬合齿轮机芯">
+                <canvas id="gears-canvas"></canvas>
+                <span class="gear-window-tag">SWISS GEARS · 2027</span>
+              </div>
+
+              <div class="back-certificate">
+                <div class="cert-serial">NO. 001 / 001 · 世上仅此一座</div>
+                <div class="cert-title" id="cert-title">致彤彤 · 隐藏暗格彩蛋</div>
+                <div class="cert-secret" id="cert-secret"></div>
+                <div class="cert-footer">
+                  <span class="cert-sign" id="cert-sign"></span>
+                  <button type="button" class="btn-flip-back" id="btn-flip-front">↻ 翻回正面剧场</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1601,6 +1881,9 @@
 
 2027，平安喜乐，岁岁常欢愉，我们继续并肩看往后的每一场日落。`,
 
+      // 终极隐藏彩蛋：翻转八音盒背面刻着的秘密 P.S.
+      secretBackNote: "如果彤彤翻到了八音盒背面，说明你真的很认真地在看这个小礼物——偷偷加赠一个终极隐藏特权：把这页截图发给我，2027 年随时可凭此图无条件实现一个心愿，永久有效。",
+
       // 纪念票根上的「2027 专属幸运签 / 恋爱兑换券」（可自由增删）
       fortunes: [
         {
@@ -1644,6 +1927,9 @@
     document.getElementById("open-letter-label").textContent = `拆开盒底藏给${GIFT_CONFIG.girlfriendName}的信`;
     document.getElementById("letter-body").textContent = GIFT_CONFIG.letterBody;
     document.getElementById("letter-sign").textContent = `—— ${GIFT_CONFIG.senderSignature}`;
+    document.getElementById("cert-title").textContent = `致${GIFT_CONFIG.girlfriendName} · 隐藏暗格彩蛋`;
+    document.getElementById("cert-secret").textContent = GIFT_CONFIG.secretBackNote;
+    document.getElementById("cert-sign").textContent = `— ${GIFT_CONFIG.senderSignature}`;
 
     /* =========================================================================
        STATE & CORE PARAMETERS
@@ -1654,6 +1940,7 @@
       keyAngle: 0,            // degrees of visual brass key rotation
       isMuted: false,
       autoWind: false,
+      isFlipped: false,
       finaleTriggered: false,
       currentAct: 0,
       trainX: -220,
@@ -2526,6 +2813,9 @@
           skyBlessingEl.classList.add("visible");
           keepsakeBarEl.classList.add("unlocked");
           winderHintEl.textContent = "已点亮 2027 ✦";
+          const plaqueEl = document.getElementById("brass-plaque");
+          plaqueEl.textContent = `${GIFT_CONFIG.englishPlaque} ↻`;
+          plaqueEl.classList.add("secret-ready");
           audioEngine.playFinaleBellChord();
           setTimeout(() => spawnFirework(0.28, 0.24, true), 180);
           setTimeout(() => spawnFirework(0.72, 0.22, true), 520);
@@ -2848,6 +3138,189 @@
       spawnFirework(0.24 + Math.random() * 0.52, 0.18 + Math.random() * 0.25, true);
       audioEngine.playSparkleChime(true);
     });
+
+    /* =========================================================================
+       SECRET BACKPLATE: 3D FLIP + INTERLOCKING BRASS CLOCKWORK GEARS
+       ========================================================================= */
+    const flipperEl = document.getElementById("shadowbox-flipper");
+    const plaqueTriggerEl = document.getElementById("brass-plaque");
+    const btnFlipFrontEl = document.getElementById("btn-flip-front");
+
+    function toggleBoxFlip(forceState = null) {
+      audioEngine.init();
+      state.isFlipped = forceState !== null ? forceState : !state.isFlipped;
+      flipperEl.classList.toggle("flipped", state.isFlipped);
+      audioEngine.playRatchetClick();
+      setTimeout(() => audioEngine.playSparkleChime(state.isFlipped), 120);
+      if (state.isFlipped) {
+        gearsVisualizer.resize();
+      }
+    }
+
+    plaqueTriggerEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleBoxFlip(true);
+    });
+
+    btnFlipFrontEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleBoxFlip(false);
+    });
+
+    class BrassGearsVisualizer {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext("2d");
+        this.angle = 0;
+        this.w = 220;
+        this.h = 220;
+        // 5 interlocking precision brass gears (normalized coordinates)
+        this.gears = [
+          { nx: 0.44, ny: 0.48, teeth: 16, r: 0.23, ratio: 1.0, phase: 0.0, tone: "gold" },
+          { nx: 0.77, ny: 0.30, teeth: 12, r: 0.17, ratio: -16 / 12, phase: 0.24, tone: "rose" },
+          { nx: 0.20, ny: 0.76, teeth: 10, r: 0.145, ratio: -16 / 10, phase: 0.15, tone: "pale" },
+          { nx: 0.74, ny: 0.74, teeth: 14, r: 0.195, ratio: -16 / 14, phase: 0.1, tone: "gold" },
+          { nx: 0.22, ny: 0.22, teeth: 9, r: 0.13, ratio: -16 / 9, phase: 0.3, tone: "copper" }
+        ];
+        this.resize();
+      }
+
+      resize() {
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.w = rect.width;
+        this.h = rect.height;
+        this.canvas.width = this.w * dpr;
+        this.canvas.height = this.h * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      drawGear(cx, cy, radius, teeth, rot, tone) {
+        const ctx = this.ctx;
+        const toothDepth = Math.max(3.5, radius * 0.17);
+        const outerR = radius + toothDepth * 0.55;
+        const innerR = radius - toothDepth * 0.45;
+        const step = (Math.PI * 2) / teeth;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+
+        // Gear body gradient
+        const grad = ctx.createLinearGradient(-outerR, -outerR, outerR, outerR);
+        if (tone === "rose") {
+          grad.addColorStop(0, "#ffe4c8");
+          grad.addColorStop(0.5, "#c98b5b");
+          grad.addColorStop(1, "#6f4425");
+        } else if (tone === "copper") {
+          grad.addColorStop(0, "#f5d4b2");
+          grad.addColorStop(0.5, "#b37345");
+          grad.addColorStop(1, "#5d3418");
+        } else if (tone === "pale") {
+          grad.addColorStop(0, "#fff8e0");
+          grad.addColorStop(0.5, "#dbc084");
+          grad.addColorStop(1, "#846730");
+        } else {
+          grad.addColorStop(0, "#fff2c6");
+          grad.addColorStop(0.45, "#d8a654");
+          grad.addColorStop(1, "#744e19");
+        }
+
+        // Draw involute-style gear outline
+        ctx.beginPath();
+        for (let i = 0; i < teeth; i++) {
+          const a0 = i * step;
+          const a1 = a0 + step * 0.2;
+          const a2 = a0 + step * 0.32;
+          const a3 = a0 + step * 0.62;
+          const a4 = a0 + step * 0.74;
+          if (i === 0) ctx.moveTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+          else ctx.lineTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+          ctx.lineTo(Math.cos(a1) * innerR, Math.sin(a1) * innerR);
+          ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+          ctx.lineTo(Math.cos(a3) * outerR, Math.sin(a3) * outerR);
+          ctx.lineTo(Math.cos(a4) * innerR, Math.sin(a4) * innerR);
+        }
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(70, 44, 14, 0.75)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Cut out spokes inside larger gears
+        const holeR = innerR * 0.66;
+        const hubR = innerR * 0.30;
+        if (radius > 18) {
+          ctx.fillStyle = "#130d0e";
+          const spokes = 5;
+          for (let s = 0; s < spokes; s++) {
+            const sa = (Math.PI * 2 * s) / spokes + 0.18;
+            const sb = sa + (Math.PI * 2) / spokes - 0.36;
+            ctx.beginPath();
+            ctx.arc(0, 0, holeR, sa, sb);
+            ctx.arc(0, 0, hubR, sb, sa, true);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+
+        // Center hub + synthetic ruby watch-jewel bearing!
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(4, hubR * 0.65), 0, Math.PI * 2);
+        ctx.fillStyle = "#4d2f10";
+        ctx.fill();
+
+        const ruby = ctx.createRadialGradient(-1, -1, 0.5, 0, 0, Math.max(2.6, hubR * 0.42));
+        ruby.addColorStop(0, "#ff99aa");
+        ruby.addColorStop(0.55, "#c22a48");
+        ruby.addColorStop(1, "#5c0d1f");
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(2.6, hubR * 0.42), 0, Math.PI * 2);
+        ctx.fillStyle = ruby;
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      render(dt, speed) {
+        const ctx = this.ctx;
+        const w = this.w;
+        const h = this.h;
+        ctx.clearRect(0, 0, w, h);
+
+        // Gentle clockwork idle motion even when unwound, accelerating when music plays
+        const rotSpeed = 0.18 + speed * 0.95;
+        this.angle += dt * rotSpeed;
+
+        const baseSize = Math.min(w, h);
+        // Subtle brass bridge bars behind gears
+        ctx.strokeStyle = "rgba(210, 162, 86, 0.25)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.22, h * 0.22);
+        ctx.lineTo(w * 0.44, h * 0.48);
+        ctx.lineTo(w * 0.74, h * 0.74);
+        ctx.moveTo(w * 0.77, h * 0.30);
+        ctx.lineTo(w * 0.44, h * 0.48);
+        ctx.lineTo(w * 0.20, h * 0.76);
+        ctx.stroke();
+
+        for (const g of this.gears) {
+          this.drawGear(
+            g.nx * w,
+            g.ny * h,
+            g.r * baseSize,
+            g.teeth,
+            this.angle * g.ratio + g.phase,
+            g.tone
+          );
+        }
+      }
+    }
+
+    const gearsVisualizer = new BrassGearsVisualizer(document.getElementById("gears-canvas"));
 
     /* =========================================================================
        MODALS: SECRET LETTER & HIGH-RES COMMEMORATIVE TICKET GENERATOR
@@ -3205,7 +3678,11 @@
       renderAmbient(now);
       renderStageCanvases(now, dt);
       updateParallaxAndMechanics(dt, now);
-      combVisualizer.render(dt, isPlaying ? (0.45 + state.springTension * 0.9) : 0);
+      const mechPlaySpeed = isPlaying ? (0.45 + state.springTension * 0.9) : 0;
+      combVisualizer.render(dt, mechPlaySpeed);
+      if (state.isFlipped) {
+        gearsVisualizer.render(dt, mechPlaySpeed);
+      }
 
       requestAnimationFrame(mainLoop);
     }
@@ -3217,6 +3694,7 @@
       resizeAmbient();
       resizeStageCanvases();
       combVisualizer.resize();
+      gearsVisualizer.resize();
     }
 
     window.addEventListener("resize", handleResize);
