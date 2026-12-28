@@ -105,6 +105,31 @@
       text-shadow: 0 2px 12px rgba(255, 206, 128, 0.22);
     }
 
+    .countdown-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: rgba(244, 214, 148, 0.82);
+    }
+
+    .countdown-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffd478;
+      box-shadow: 0 0 8px #ffb954;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
     .top-actions {
       display: flex;
       align-items: center;
@@ -487,12 +512,136 @@
       pointer-events: none;
       background:
         radial-gradient(ellipse 68% 58% at 50% 62%,
-          rgba(255, 206, 128, var(--light-core, 0.14)) 0%,
-          rgba(255, 145, 84, var(--light-mid, 0.08)) 38%,
-          rgba(116, 70, 120, var(--light-edge, 0.05)) 68%,
+          rgba(var(--glow-core-rgb, 255, 206, 128), var(--light-core, 0.14)) 0%,
+          rgba(var(--glow-mid-rgb, 255, 145, 84), var(--light-mid, 0.08)) 38%,
+          rgba(var(--glow-edge-rgb, 116, 70, 120), var(--light-edge, 0.05)) 68%,
           rgba(10, 12, 24, 0) 100%);
       mix-blend-mode: screen;
       transition: opacity 0.6s ease;
+    }
+
+    /* Secret floating whisper bubble above the bench couple */
+    .couple-whisper {
+      position: absolute;
+      left: 42%;
+      top: 56%;
+      transform: translate(-50%, -100%) scale(0.9);
+      z-index: 16;
+      max-width: 72%;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(24, 15, 26, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 206, 158, 0.45);
+      color: #fff2dc;
+      font-size: clamp(11px, 2.5vw, 13px);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(255, 162, 142, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .couple-whisper.show {
+      opacity: 1;
+      transform: translate(-50%, -125%) scale(1);
+    }
+
+    /* Interactive hotspots inside front shadowbox (Moon & Couple) */
+    .stage-hotspot {
+      position: absolute;
+      z-index: 17;
+      border-radius: 50%;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .hotspot-moon {
+      right: 13%;
+      top: 9%;
+      width: 17%;
+      height: 25%;
+    }
+    .hotspot-couple {
+      left: 35%;
+      bottom: 20%;
+      width: 15%;
+      height: 18%;
+    }
+
+    /* Moon Wish Modal */
+    .wish-card {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(255, 212, 138, 0.14), transparent 48%),
+        linear-gradient(160deg, #1b1628 0%, #100e19 100%);
+      border: 1px solid rgba(244, 214, 148, 0.36);
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.84);
+    }
+
+    .wish-card .modal-close-btn {
+      color: var(--brass-bright);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(244, 214, 148, 0.28);
+    }
+
+    .wish-moon-icon {
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: #ffe29e;
+      text-shadow: 0 0 18px rgba(255, 212, 128, 0.65);
+    }
+
+    .wish-input {
+      width: 100%;
+      margin: 12px 0 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 214, 148, 0.34);
+      background: rgba(10, 9, 16, 0.65);
+      color: #fff4df;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      letter-spacing: 0.05em;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wish-input:focus {
+      border-color: rgba(255, 220, 148, 0.8);
+      box-shadow: 0 0 0 3px rgba(244, 214, 148, 0.14);
+    }
+
+    .wish-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .wish-preset-chip {
+      appearance: none;
+      border: 1px solid rgba(244, 214, 148, 0.22);
+      background: rgba(255, 240, 212, 0.06);
+      color: #e4d4be;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wish-preset-chip:hover {
+      border-color: rgba(244, 214, 148, 0.56);
+      color: #fff4df;
+      background: rgba(244, 214, 148, 0.15);
     }
 
     /* Layer Z-order & cast paper shadows */
@@ -1093,10 +1242,11 @@
     }
 
     .ticket-title {
-      font-size: 17px;
-      letter-spacing: 0.14em;
+      font-size: 16px;
+      letter-spacing: 0.12em;
       color: var(--brass-bright);
       margin-bottom: 4px;
+      padding: 0 34px;
     }
 
     .ticket-subtitle {
@@ -1228,11 +1378,19 @@
         white-space: nowrap;
       }
       .console-actions {
-        gap: 6px;
+        gap: 5px;
+      }
+      .title-group {
+        min-width: 0;
+      }
+      .countdown-strip {
+        font-size: 9.5px;
+        letter-spacing: 0.05em;
       }
       .console-actions .btn-ghost {
-        font-size: 11px;
-        padding: 6px 10px;
+        font-size: 10px;
+        padding: 5px 7.5px;
+        gap: 3px;
         white-space: nowrap;
       }
       .keepsake-drawer-bar {
@@ -1257,6 +1415,10 @@
       <div class="title-group">
         <span class="title-kicker">EDITION 2027 · PAPER-CUT MUSIC BOX</span>
         <h1 class="title-main" id="page-heading">给彤彤的 2027 光影纸雕八音盒</h1>
+        <div class="countdown-strip" id="countdown-strip">
+          <span class="countdown-dot"></span>
+          <span id="countdown-text">距 2027 零点 · 计算中...</span>
+        </div>
       </div>
       <div class="top-actions">
         <button class="icon-pill" id="btn-gyro" title="开启手机体感 3D 视差" style="display:none;">
@@ -1641,6 +1803,13 @@
 
           <!-- Glass Vignette & Recessed Edge -->
           <div class="glass-vignette"></div>
+
+          <!-- Secret Whisper Bubble above the Bench Couple -->
+          <div class="couple-whisper" id="couple-whisper"></div>
+
+          <!-- Invisible Interactive Hotspots for Moon Wish & Couple Heartbeat -->
+          <button type="button" class="stage-hotspot hotspot-moon" id="hotspot-moon" title="点击弯月，写下彤彤的 2027 许愿星灯" aria-label="对月亮许愿"></button>
+          <button type="button" class="stage-hotspot hotspot-couple" id="hotspot-couple" title="轻点山坡上的两个人，听悄悄话" aria-label="轻点两人剪影"></button>
         </div>
 
         <button type="button" class="brass-plaque" id="brass-plaque" title="点击翻转八音盒背面">FOR TONGTONG · 2027 EDITION</button>
@@ -1774,9 +1943,21 @@
             <span>✦</span>
             <span id="auto-wind-label">自动上弦欣赏</span>
           </button>
+          <button class="btn-ghost" id="btn-melody" title="更换八音盒黄铜滚筒曲目">
+            <span>♪</span>
+            <span id="melody-label">初雪华尔兹</span>
+          </button>
+          <button class="btn-ghost" id="btn-theme" title="切换 4 种纸雕灯箱氛围光影">
+            <span>◐</span>
+            <span id="theme-label">暖金午夜</span>
+          </button>
+          <button class="btn-ghost" id="btn-wish" title="对弯月写下 2027 愿望并印进票根">
+            <span>☾</span>
+            <span>对月亮许愿</span>
+          </button>
           <button class="btn-ghost" id="btn-firework" title="在纸雕夜空中放飞一束新年烟花">
             <span>✧</span>
-            <span>放一束烟花</span>
+            <span>放烟花</span>
           </button>
         </div>
       </div>
@@ -1799,8 +1980,31 @@
       </button>
     </section>
 
-    <p class="footer-tip">小彩蛋：手机轻晃（点右上角开启体感）或手指在画框上滑动可看 7 层立体纸雕 · 点击画框放飞许愿星火</p>
+    <p class="footer-tip">隐藏玩法：点击弯月许愿（自动印进票根）· 轻点山坡两人听悄悄话 · 点底部黄铜铭牌可 3D 翻转看盒背齿轮</p>
   </main>
+
+  <!-- Moon Wish Modal -->
+  <div class="modal-backdrop" id="wish-modal">
+    <div class="modal-card wish-card">
+      <button class="modal-close-btn" data-close="wish-modal" aria-label="关闭">×</button>
+      <div class="wish-moon-icon">☾</div>
+      <div class="ticket-title">向 2027 的月亮许一个愿</div>
+      <div class="ticket-subtitle">写下愿望后将折成金色星灯飞入夜空，并自动烫金印进你的 2027 专属票根</div>
+      <input type="text" class="wish-input" id="wish-input" maxlength="28" placeholder="写下彤彤的 2027 新年愿望（28字以内）..." />
+      <div class="wish-presets" id="wish-presets">
+        <button type="button" class="wish-preset-chip">2027 平安开心，一直在一起</button>
+        <button type="button" class="wish-preset-chip">一起去看一次海和一场雪</button>
+        <button type="button" class="wish-preset-chip">暴富、瘦十斤、天天开心</button>
+        <button type="button" class="wish-preset-chip">所有温柔与好运都奔向我们</button>
+      </div>
+      <div class="ticket-actions">
+        <button type="button" class="btn-brass" id="btn-launch-wish">
+          <span>✦</span>
+          <span>折成星灯放飞</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Secret Letter Modal -->
   <div class="modal-backdrop" id="letter-modal">
@@ -1884,12 +2088,22 @@
       // 终极隐藏彩蛋：翻转八音盒背面刻着的秘密 P.S.
       secretBackNote: "如果彤彤翻到了八音盒背面，说明你真的很认真地在看这个小礼物——偷偷加赠一个终极隐藏特权：把这页截图发给我，2027 年随时可凭此图无条件实现一个心愿，永久有效。",
 
+      // 轻点山坡上两人剪影时轮播的 6 句隐藏悄悄话
+      coupleWhispers: [
+        "偷偷看你的时候，连雪都变慢了 ♡",
+        "2027 的第一个愿望，已经在你身边实现了",
+        "摩天轮转完一圈，我们还在一起",
+        "牵好手，下一站是 2027 的春天",
+        "全世界的烟花里，我最爱看彤彤眼睛里的光",
+        "永远偏向彤彤，今天也是，明年也是"
+      ],
+
       // 纪念票根上的「2027 专属幸运签 / 恋爱兑换券」（可自由增删）
       fortunes: [
         {
           badge: "特等星运 · 随时生效",
           title: "「随时叫停坏心情」特权券",
-          desc: "不管多晚、不管遇到什么小委屈，出示此票即刻召唤专属拥抱 + 暖呼呼奶茶。"
+          desc: "不管多晚、不管什么小委屈，出示此票即刻召唤专属拥抱 + 暖呼呼奶茶。"
         },
         {
           badge: "慢镜头预约 · 2027 有效",
@@ -1942,7 +2156,12 @@
       autoWind: false,
       isFlipped: false,
       finaleTriggered: false,
+      midnightBurstDone: false,
       currentAct: 0,
+      melodyIndex: 0,
+      themeIndex: 0,
+      whisperIndex: 0,
+      userWish: "",
       trainX: -220,
       ferrisAngle: 0,
       tiltTargetX: 0,
@@ -1987,33 +2206,75 @@
           1396.91 // 17: F6
         ];
 
-        // Original nostalgic-warm 3/4 waltz music box score (each step = eighth note)
-        // Each item is array of tine indices to pluck simultaneously
-        this.score = [
-          // Phrase A (Gentle wintry music box introduction)
-          [3, 10], [7], [10], [12], [10], [7],
-          [1, 8], [5], [8], [11], [8], [5],
-          [0, 7], [4], [7], [9], [7], [4],
-          [3, 10], [5], [7], [10], [], [],
-
-          // Phrase B (Warm glowing town & Ferris wheel)
-          [6, 13], [10], [12], [11], [10], [8],
-          [5, 12], [7], [10], [9], [7], [5],
-          [4, 11], [6], [8], [10], [11], [12],
-          [7, 14], [11], [9], [7], [], [],
-
-          // Phrase C (Starlight Express soaring)
-          [3, 10, 14], [7], [12], [14], [15], [14],
-          [1, 8, 12], [5], [10], [12], [14], [12],
-          [6, 13], [10], [11], [12], [10], [8],
-          [0, 7, 11], [9], [11], [12], [14], [],
-
-          // Phrase D (Tender New Year resolution)
-          [3, 10, 17], [14], [15], [14], [12], [10],
-          [5, 12, 16], [14], [12], [10], [9], [7],
-          [4, 11, 15], [12], [11], [10], [8], [7],
-          [3, 7, 10, 14], [], [10], [12], [14], []
+        // 3 original Swiss cylinder music-box melodies (each step = eighth note)
+        this.melodies = [
+          {
+            name: "初雪华尔兹",
+            baseTempo: 0.255,
+            score: [
+              // Phrase A (Gentle wintry waltz)
+              [3, 10], [7], [10], [12], [10], [7],
+              [1, 8], [5], [8], [11], [8], [5],
+              [0, 7], [4], [7], [9], [7], [4],
+              [3, 10], [5], [7], [10], [], [],
+              // Phrase B
+              [6, 13], [10], [12], [11], [10], [8],
+              [5, 12], [7], [10], [9], [7], [5],
+              [4, 11], [6], [8], [10], [11], [12],
+              [7, 14], [11], [9], [7], [], [],
+              // Phrase C
+              [3, 10, 14], [7], [12], [14], [15], [14],
+              [1, 8, 12], [5], [10], [12], [14], [12],
+              [6, 13], [10], [11], [12], [10], [8],
+              [0, 7, 11], [9], [11], [12], [14], [],
+              // Phrase D
+              [3, 10, 17], [14], [15], [14], [12], [10],
+              [5, 12, 16], [14], [12], [10], [9], [7],
+              [4, 11, 15], [12], [11], [10], [8], [7],
+              [3, 7, 10, 14], [], [10], [12], [14], []
+            ]
+          },
+          {
+            name: "星轨夜曲",
+            baseTempo: 0.295,
+            score: [
+              // Dreamy lullaby arpeggios in high crystalline celesta register
+              [3, 10], [12], [14], [17], [14], [12],
+              [5, 12], [14], [16], [14], [12], [10],
+              [6, 13], [15], [14], [13], [12], [10],
+              [7, 11], [12], [14], [], [10], [],
+              [1, 8], [10], [12], [15], [14], [12],
+              [4, 11], [13], [15], [13], [11], [10],
+              [0, 7], [11], [14], [16], [14], [11],
+              [3, 10, 14], [], [12], [10], [14], []
+            ]
+          },
+          {
+            name: "2027 零点庆典",
+            baseTempo: 0.22,
+            score: [
+              // Joyful celebratory New Year chime dance
+              [3, 10], [10], [12], [14], [12], [14],
+              [7, 14, 17], [], [15], [14], [12], [10],
+              [6, 13], [13], [14], [15], [14], [12],
+              [5, 12, 16], [], [14], [12], [10], [7],
+              [4, 11], [12], [14], [15], [14], [12],
+              [0, 7, 14], [12], [11], [10], [11], [12],
+              [3, 10, 14], [12], [14], [17], [16], [17],
+              [3, 7, 10, 14, 17], [], [], [14], [12], []
+            ]
+          }
         ];
+        this.score = this.melodies[0].score;
+        this.baseTempo = this.melodies[0].baseTempo;
+        this.stepIndex = 0;
+        this.stepAccumulator = 0;
+      }
+
+      setMelody(index) {
+        const m = this.melodies[index % this.melodies.length];
+        this.score = m.score;
+        this.baseTempo = m.baseTempo;
         this.stepIndex = 0;
         this.stepAccumulator = 0;
       }
@@ -2409,8 +2670,42 @@
     const shootingStars = [];
     const fireworks = [];
     const lanterns = [];
+    const wishLanterns = [];
+    const heartRipples = [];
     const snowflakes = [];
     const clickSparks = [];
+
+    // 4 curated ambient lightbox LED themes
+    const LIGHT_THEMES = [
+      {
+        name: "暖金午夜",
+        topNight: [11, 16, 36], topWarm: [28, 22, 54],
+        midNight: [22, 30, 58], midWarm: [116, 58, 72],
+        botNight: [38, 36, 62], botWarm: [235, 146, 86],
+        glowCore: "255, 206, 128", glowMid: "255, 145, 84", glowEdge: "116, 70, 120"
+      },
+      {
+        name: "樱雪粉暮",
+        topNight: [22, 16, 40], topWarm: [52, 24, 58],
+        midNight: [48, 28, 62], midWarm: [164, 78, 112],
+        botNight: [74, 42, 72], botWarm: [250, 178, 164],
+        glowCore: "255, 210, 218", glowMid: "242, 134, 162", glowEdge: "136, 76, 140"
+      },
+      {
+        name: "极光冰蓝",
+        topNight: [7, 18, 34], topWarm: [12, 36, 62],
+        midNight: [14, 40, 68], midWarm: [34, 108, 134],
+        botNight: [24, 56, 84], botWarm: [132, 222, 210],
+        glowCore: "184, 245, 236", glowMid: "96, 198, 226", glowEdge: "48, 92, 152"
+      },
+      {
+        name: "绯红跨年",
+        topNight: [24, 10, 20], topWarm: [58, 16, 28],
+        midNight: [52, 18, 30], midWarm: [152, 38, 48],
+        botNight: [78, 28, 34], botWarm: [246, 154, 78],
+        glowCore: "255, 214, 132", glowMid: "238, 86, 72", glowEdge: "132, 32, 48"
+      }
+    ];
 
     function initStageParticles() {
       skyStars.length = 0;
@@ -2496,6 +2791,43 @@
       if (playSound) audioEngine.playFireworkPop();
     }
 
+    // Parametric Heart-Shaped Firework (triggered by tapping the couple on the bench!)
+    function spawnHeartFirework(nx = 0.43, ny = 0.30) {
+      const cx = nx * stageW;
+      const cy = ny * stageH;
+      const colors = ["#fff0f4", "#ffb2c6", "#ff7c9e", "#ffd99a"];
+      const count = 48;
+      const particles = [];
+      for (let i = 0; i < count; i++) {
+        const t = (Math.PI * 2 * i) / count;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: hx * 0.145,
+          vy: hy * 0.145,
+          color: colors[i % colors.length],
+          size: 1.7 + Math.random() * 1.1,
+          life: 1,
+          decay: 0.42 + Math.random() * 0.16
+        });
+      }
+      fireworks.push({ cx, cy, flash: 1.15, particles });
+      audioEngine.playFireworkPop();
+    }
+
+    function launchWishLantern(wishText) {
+      wishLanterns.push({
+        text: wishText,
+        x: 0.50 + (Math.random() - 0.5) * 0.18,
+        y: 0.86,
+        vy: 0.044,
+        phase: Math.random() * Math.PI * 2,
+        life: 1
+      });
+    }
+
     function spawnShootingStar() {
       shootingStars.push({
         x: (0.15 + Math.random() * 0.55) * stageW,
@@ -2549,16 +2881,10 @@
       const h = stageH;
 
       // ---- 1. SKY CANVAS (Layer 7) ----
-      const topNight = [11, 16, 36];
-      const topWarm = [28, 22, 54];
-      const midNight = [22, 30, 58];
-      const midWarm = [116, 58, 72];
-      const botNight = [38, 36, 62];
-      const botWarm = [235, 146, 86];
-
-      const cTop = lerpColor(topNight, topWarm, p);
-      const cMid = lerpColor(midNight, midWarm, p);
-      const cBot = lerpColor(botNight, botWarm, Math.min(1, p * 1.1));
+      const theme = LIGHT_THEMES[state.themeIndex] || LIGHT_THEMES[0];
+      const cTop = lerpColor(theme.topNight, theme.topWarm, p);
+      const cMid = lerpColor(theme.midNight, theme.midWarm, p);
+      const cBot = lerpColor(theme.botNight, theme.botWarm, Math.min(1, p * 1.1));
 
       const skyGrad = skyCtx.createLinearGradient(0, 0, 0, h);
       skyGrad.addColorStop(0, `rgb(${cTop[0]},${cTop[1]},${cTop[2]})`);
@@ -2743,8 +3069,71 @@
         }
       }
 
-      // ---- 3. FRONT CANVAS: INTERACTIVE WISHING SPARKS ----
+      // ---- 3. FRONT CANVAS: INTERACTIVE WISHING SPARKS, WISH LANTERNS & HEART RIPPLES ----
       frontCtx.clearRect(0, 0, w, h);
+
+      // Expanding rose-gold heartbeat ripples around couple
+      for (let i = heartRipples.length - 1; i >= 0; i--) {
+        const rp = heartRipples[i];
+        rp.r += dt * 78;
+        rp.life -= dt * 0.95;
+        if (rp.life <= 0) {
+          heartRipples.splice(i, 1);
+          continue;
+        }
+        frontCtx.strokeStyle = `rgba(255, 190, 178, ${rp.life * 0.85})`;
+        frontCtx.lineWidth = 2;
+        frontCtx.beginPath();
+        frontCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        frontCtx.stroke();
+      }
+
+      // Floating glowing wish star-lanterns carrying 彤彤's written 2027 wish
+      for (let i = wishLanterns.length - 1; i >= 0; i--) {
+        const wl = wishLanterns[i];
+        wl.y -= wl.vy * dt;
+        const wx = (wl.x + Math.sin(time * 0.0014 + wl.phase) * 0.025) * w;
+        const wy = wl.y * h;
+        if (wl.y < 0.08) wl.life -= dt * 0.9;
+        if (wl.life <= 0) {
+          wishLanterns.splice(i, 1);
+          continue;
+        }
+        frontCtx.save();
+        frontCtx.globalAlpha = Math.max(0, Math.min(1, wl.life));
+        const aura = frontCtx.createRadialGradient(wx, wy, 2, wx, wy, 32);
+        aura.addColorStop(0, "rgba(255, 224, 148, 0.72)");
+        aura.addColorStop(1, "rgba(255, 176, 98, 0)");
+        frontCtx.fillStyle = aura;
+        frontCtx.beginPath();
+        frontCtx.arc(wx, wy, 32, 0, Math.PI * 2);
+        frontCtx.fill();
+
+        frontCtx.fillStyle = "#ffe6a6";
+        frontCtx.beginPath();
+        frontCtx.roundRect(wx - 8, wy - 11, 16, 21, 5);
+        frontCtx.fill();
+        frontCtx.fillStyle = "#fffaf0";
+        frontCtx.beginPath();
+        frontCtx.arc(wx, wy + 4, 2.5, 0, Math.PI * 2);
+        frontCtx.fill();
+
+        // Wish text tag gently trailing beneath the golden lantern
+        frontCtx.font = "500 12px 'Songti SC', 'PingFang SC', serif";
+        frontCtx.textAlign = "center";
+        frontCtx.fillStyle = "rgba(18, 12, 22, 0.68)";
+        const tw = Math.min(w * 0.65, frontCtx.measureText(wl.text).width + 18);
+        frontCtx.beginPath();
+        frontCtx.roundRect(wx - tw / 2, wy + 15, tw, 22, 11);
+        frontCtx.fill();
+        frontCtx.strokeStyle = "rgba(255, 218, 145, 0.55)";
+        frontCtx.lineWidth = 1;
+        frontCtx.stroke();
+        frontCtx.fillStyle = "#fff4d9";
+        frontCtx.fillText(wl.text, wx, wy + 30);
+        frontCtx.restore();
+      }
+
       for (let i = clickSparks.length - 1; i >= 0; i--) {
         const sp = clickSparks[i];
         sp.x += sp.vx;
@@ -3140,6 +3529,127 @@
     });
 
     /* =========================================================================
+       NEW RICH INTERACTIONS: MELODIES, LIGHT THEMES, MOON WISH, COUPLE WHISPERS & COUNTDOWN
+       ========================================================================= */
+    // 1. Melody Cylinder Switcher (3 original music-box tunes)
+    const melodyLabelEl = document.getElementById("melody-label");
+    document.getElementById("btn-melody").addEventListener("click", () => {
+      audioEngine.init();
+      audioEngine.playRatchetClick();
+      state.melodyIndex = (state.melodyIndex + 1) % audioEngine.melodies.length;
+      audioEngine.setMelody(state.melodyIndex);
+      melodyLabelEl.textContent = audioEngine.melodies[state.melodyIndex].name;
+      // Give a small nudge of tension if unwound so she hears the new tune right away!
+      if (state.springTension < 0.28) {
+        applyWindDelta(95);
+      }
+      audioEngine.playSparkleChime(true);
+    });
+
+    // 2. 4 Ambient Lightbox Color Themes
+    const themeLabelEl = document.getElementById("theme-label");
+    function applyLightTheme(idx) {
+      const t = LIGHT_THEMES[idx % LIGHT_THEMES.length];
+      frameEl.style.setProperty("--glow-core-rgb", t.glowCore);
+      frameEl.style.setProperty("--glow-mid-rgb", t.glowMid);
+      frameEl.style.setProperty("--glow-edge-rgb", t.glowEdge);
+      themeLabelEl.textContent = t.name;
+    }
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      audioEngine.init();
+      state.themeIndex = (state.themeIndex + 1) % LIGHT_THEMES.length;
+      applyLightTheme(state.themeIndex);
+      audioEngine.playSparkleChime(false);
+    });
+
+    // 3. Couple Silhouette Hotspot -> Heartbeat Ripple + Heart Firework + Secret Whisper
+    const whisperEl = document.getElementById("couple-whisper");
+    let whisperTimer = null;
+    document.getElementById("hotspot-couple").addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      audioEngine.init();
+      const rect = cavityEl.getBoundingClientRect();
+      const cx = rect.width * 0.425;
+      const cy = rect.height * 0.71;
+      heartRipples.push({ x: cx, y: cy, r: 8, life: 1 });
+      setTimeout(() => heartRipples.push({ x: cx, y: cy, r: 8, life: 0.9 }), 210);
+      spawnHeartFirework(0.43, 0.30);
+      audioEngine.playSparkleChime(true);
+
+      const line = GIFT_CONFIG.coupleWhispers[state.whisperIndex % GIFT_CONFIG.coupleWhispers.length];
+      state.whisperIndex++;
+      whisperEl.textContent = line;
+      whisperEl.classList.add("show");
+      clearTimeout(whisperTimer);
+      whisperTimer = setTimeout(() => whisperEl.classList.remove("show"), 3600);
+    });
+
+    // 4. Moon Wish Ritual -> Launches Wish Lantern & Stamps onto 2027 Commemorative Ticket!
+    const wishInputEl = document.getElementById("wish-input");
+    try {
+      const savedWish = localStorage.getItem("tongtong_2027_wish");
+      if (savedWish) {
+        state.userWish = savedWish;
+        wishInputEl.value = savedWish;
+      }
+    } catch (_) {}
+
+    function openWishModal(e) {
+      if (e) e.stopPropagation();
+      audioEngine.init();
+      audioEngine.playSparkleChime(true);
+      openModal("wish-modal");
+      setTimeout(() => wishInputEl.focus(), 220);
+    }
+
+    document.getElementById("hotspot-moon").addEventListener("pointerdown", openWishModal);
+    document.getElementById("btn-wish").addEventListener("click", openWishModal);
+
+    document.querySelectorAll(".wish-preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        wishInputEl.value = chip.textContent;
+      });
+    });
+
+    document.getElementById("btn-launch-wish").addEventListener("click", () => {
+      audioEngine.init();
+      const raw = wishInputEl.value.trim() || `2027 愿${GIFT_CONFIG.girlfriendName}平安喜乐，一直在一起`;
+      state.userWish = raw;
+      try { localStorage.setItem("tongtong_2027_wish", raw); } catch (_) {}
+      closeModal("wish-modal");
+      if (state.isFlipped) toggleBoxFlip(false);
+      audioEngine.playFinaleBellChord();
+      launchWishLantern(`☾ ${raw}`);
+      spawnHeartFirework(0.50, 0.25);
+    });
+
+    // 5. Live 2027 Countdown Clock (2027-01-01 00:00:00 CST)
+    const countdownTextEl = document.getElementById("countdown-text");
+    const target2027 = new Date("2027-01-01T00:00:00+08:00").getTime();
+
+    function updateCountdown() {
+      const diff = target2027 - Date.now();
+      if (diff <= 0) {
+        countdownTextEl.textContent = `✦ 已与${GIFT_CONFIG.girlfriendName}跨入 2027 · 新年快乐 ✦`;
+        if (!state.midnightBurstDone) {
+          state.midnightBurstDone = true;
+          spawnHeartFirework(0.50, 0.24);
+          setTimeout(() => spawnFirework(0.28, 0.22, false), 300);
+          setTimeout(() => spawnFirework(0.72, 0.22, false), 650);
+        }
+        return;
+      }
+      const totalSec = Math.floor(diff / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      countdownTextEl.textContent = `距 2027 零点 · ${d} 天 ${h}:${m}:${s}`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =========================================================================
        SECRET BACKPLATE: 3D FLIP + INTERLOCKING BRASS CLOCKWORK GEARS
        ========================================================================= */
     const flipperEl = document.getElementById("shadowbox-flipper");
@@ -3528,6 +4038,13 @@
       ctx.font = "400 20px 'PingFang SC', sans-serif";
       wrapText(ctx, fortune.desc, tx + 74, ty + 332, splitX - tx - 144, 30);
 
+      // Optional: Emboss 彤彤's written 2027 Moon Wish right onto her ticket!
+      if (state.userWish) {
+        ctx.fillStyle = "#ffe19c";
+        ctx.font = "500 17px 'Songti SC', 'PingFang SC', serif";
+        ctx.fillText(`☾ 2027 专属许愿：${state.userWish}`, tx + 48, ty + th - 78);
+      }
+
       // Footer meta
       ctx.fillStyle = "rgba(235, 212, 178, 0.72)";
       ctx.font = "400 17px 'PingFang SC', sans-serif";
@@ -3639,8 +4156,8 @@
         const unwindRate = state.autoWind ? 0.01 : (state.finaleTriggered ? 0.018 : 0.026);
         state.springTension = Math.max(0, state.springTension - dt * unwindRate);
 
-        // Tempo responds delicately to remaining tension
-        const stepInterval = 0.255 + (1 - Math.min(1, state.springTension * 1.8)) * 0.14;
+        // Tempo responds delicately to remaining tension & selected melody
+        const stepInterval = (audioEngine.baseTempo || 0.255) + (1 - Math.min(1, state.springTension * 1.8)) * 0.14;
         audioEngine.stepAccumulator += dt;
         if (audioEngine.stepAccumulator >= stepInterval) {
           audioEngine.stepAccumulator -= stepInterval;
