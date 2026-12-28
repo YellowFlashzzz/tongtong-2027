@@ -236,6 +236,7 @@
         inset 0 0 28px rgba(0, 0, 0, 0.92),
         inset 0 0 0 1px rgba(244, 214, 148, 0.28);
       transform-style: preserve-3d;
+      touch-action: none;
     }
 
     /* Every paper layer & canvas inside the cavity */
@@ -1008,6 +1009,10 @@
         <h1 class="title-main" id="page-heading">给彤彤的 2027 光影纸雕八音盒</h1>
       </div>
       <div class="top-actions">
+        <button class="icon-pill" id="btn-gyro" title="开启手机体感 3D 视差" style="display:none;">
+          <span id="gyro-icon">⌖</span>
+          <span id="gyro-label">开启体感</span>
+        </button>
         <button class="icon-pill" id="btn-mute" title="开关八音盒音乐">
           <span id="mute-icon">♪</span>
           <span id="mute-label">原声开启</span>
@@ -1514,7 +1519,7 @@
       </button>
     </section>
 
-    <p class="footer-tip">小彩蛋：移动鼠标或轻轻晃动手机可看 7 层纸雕立体光影 · 点击画框任意位置可放飞许愿星火</p>
+    <p class="footer-tip">小彩蛋：手机轻晃（点右上角开启体感）或手指在画框上滑动可看 7 层立体纸雕 · 点击画框放飞许愿星火</p>
   </main>
 
   <!-- Secret Letter Modal -->
@@ -1657,6 +1662,9 @@
       tiltTargetY: 0,
       tiltX: 0,
       tiltY: 0,
+      gyroActive: false,
+      isTouchingStage: false,
+      lastPointerMove: 0,
       lastRatchetAngle: 0,
       fortuneIndex: 0
     };
@@ -2554,26 +2562,35 @@
       trainBeam.setAttribute("opacity", (trainAlpha * 0.24).toFixed(2));
     }
 
-    function updateParallaxAndMechanics(dt) {
-      // Smoothly interpolate tilt
-      state.tiltX += (state.tiltTargetX - state.tiltX) * Math.min(1, dt * 6.5);
-      state.tiltY += (state.tiltTargetY - state.tiltY) * Math.min(1, dt * 6.5);
+    function updateParallaxAndMechanics(dt, now) {
+      // Gentle living breathing drift when no gyro/drag is active so 3D depth always feels alive
+      let targetX = state.tiltTargetX;
+      let targetY = state.tiltTargetY;
+      if (!state.gyroActive && !state.isTouchingStage && (now - state.lastPointerMove > 1800)) {
+        const driftAmp = state.springTension > 0.02 || state.finaleTriggered ? 0.32 : 0.16;
+        targetX = Math.sin(now * 0.00055) * driftAmp;
+        targetY = Math.cos(now * 0.00042) * driftAmp * 0.7;
+      }
 
-      frameEl.style.setProperty("--tilt-x", `${(-state.tiltY * 6.5).toFixed(2)}deg`);
-      frameEl.style.setProperty("--tilt-y", `${(state.tiltX * 7.5).toFixed(2)}deg`);
+      // Smoothly interpolate tilt
+      state.tiltX += (targetX - state.tiltX) * Math.min(1, dt * 7.5);
+      state.tiltY += (targetY - state.tiltY) * Math.min(1, dt * 7.5);
+
+      frameEl.style.setProperty("--tilt-x", `${(-state.tiltY * 9.0).toFixed(2)}deg`);
+      frameEl.style.setProperty("--tilt-y", `${(state.tiltX * 10.0).toFixed(2)}deg`);
 
       // Shift each paper-cut layer at its true depth ratio
       paperLayers.forEach((el) => {
         const depth = Number(el.dataset.depth || 0.5);
-        const shiftX = -state.tiltX * depth * 17;
-        const shiftY = -state.tiltY * depth * 12;
+        const shiftX = -state.tiltX * depth * 25;
+        const shiftY = -state.tiltY * depth * 17;
         el.style.transform = `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0)`;
       });
 
       // Dynamic cast shadows opposite to viewer/light angle
       for (let i = 1; i <= 6; i++) {
-        frameEl.style.setProperty(`--sx${i}`, `${(state.tiltX * (7 - i) * 1.4).toFixed(1)}px`);
-        frameEl.style.setProperty(`--sy${i}`, `${(4 + (7 - i) * 1.1 + state.tiltY * 2.5).toFixed(1)}px`);
+        frameEl.style.setProperty(`--sx${i}`, `${(state.tiltX * (7 - i) * 2.1).toFixed(1)}px`);
+        frameEl.style.setProperty(`--sy${i}`, `${(4 + (7 - i) * 1.4 + state.tiltY * 3.4).toFixed(1)}px`);
       }
 
       // Ferris wheel & Starlight Express motion driven by spring tension!
@@ -2667,33 +2684,120 @@
     winderPod.addEventListener("pointerup", endKeyDrag);
     winderPod.addEventListener("pointercancel", endKeyDrag);
 
-    // Mouse parallax + tap-to-spark inside shadowbox
+    // Mouse parallax on desktop
     window.addEventListener("mousemove", (e) => {
+      if (state.gyroActive) return;
+      state.lastPointerMove = performance.now();
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       state.tiltTargetX = Math.max(-1, Math.min(1, nx));
       state.tiltTargetY = Math.max(-1, Math.min(1, ny));
     });
 
-    // Gyroscope parallax on phones (graceful, zero-permission crash protection)
-    window.addEventListener("deviceorientation", (e) => {
+    // Gyroscope parallax with auto-zero calibration & iOS 13+ permission support
+    const btnGyro = document.getElementById("btn-gyro");
+    const gyroLabel = document.getElementById("gyro-label");
+    let gyroBaseGamma = null;
+    let gyroBaseBeta = null;
+    let gyroListenerAttached = false;
+
+    function handleDeviceOrientation(e) {
       if (e.gamma === null || e.beta === null) return;
-      state.tiltTargetX = Math.max(-1, Math.min(1, e.gamma / 26));
-      state.tiltTargetY = Math.max(-1, Math.min(1, (e.beta - 45) / 26));
+      if (gyroBaseGamma === null) {
+        gyroBaseGamma = e.gamma;
+        gyroBaseBeta = e.beta;
+      }
+      state.gyroActive = true;
+      btnGyro.classList.add("active");
+      gyroLabel.textContent = "体感已开";
+
+      const dGamma = e.gamma - gyroBaseGamma;
+      const dBeta = e.beta - gyroBaseBeta;
+      state.tiltTargetX = Math.max(-1, Math.min(1, dGamma / 18));
+      state.tiltTargetY = Math.max(-1, Math.min(1, dBeta / 18));
+    }
+
+    function attachGyroListener() {
+      if (gyroListenerAttached) return;
+      gyroListenerAttached = true;
+      window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+    }
+
+    async function requestGyroPermission() {
+      gyroBaseGamma = null;
+      gyroBaseBeta = null;
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res === "granted") {
+            attachGyroListener();
+            btnGyro.classList.add("active");
+            gyroLabel.textContent = "体感已开";
+            return true;
+          } else {
+            gyroLabel.textContent = "滑动看3D";
+            return false;
+          }
+        } catch (_) {
+          // Some in-app WebViews (like WeChat iOS) restrict requestPermission; fallback smoothly to touch-drag 3D!
+          attachGyroListener();
+          gyroLabel.textContent = "滑动看3D";
+          return false;
+        }
+      } else {
+        attachGyroListener();
+        btnGyro.classList.add("active");
+        gyroLabel.textContent = "体感已开";
+        return true;
+      }
+    }
+
+    // Show gyro toggle button on touch/mobile devices
+    const isTouchDevice = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
+    if (isTouchDevice && typeof DeviceOrientationEvent !== "undefined") {
+      btnGyro.style.display = "inline-flex";
+      // Android / non-iOS-permission browsers can start listening immediately
+      if (typeof DeviceOrientationEvent.requestPermission !== "function") {
+        attachGyroListener();
+      }
+    }
+
+    btnGyro.addEventListener("click", () => {
+      audioEngine.init();
+      requestGyroPermission();
     });
 
-    // Clicking / tapping the shadowbox creates wishing sparks & chimes
-    document.getElementById("shadowbox-cavity").addEventListener("pointerdown", (e) => {
+    // Clicking / sliding finger on the shadowbox: smooth 3D touch-tilt + wishing sparks!
+    const cavityEl = document.getElementById("shadowbox-cavity");
+    cavityEl.addEventListener("pointerdown", (e) => {
       audioEngine.init();
+      state.isTouchingStage = true;
+      state.lastPointerMove = performance.now();
       const rect = e.currentTarget.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       spawnInteractiveSparks(x, y);
       audioEngine.playSparkleChime(y < rect.height * 0.45);
-      // Small touch parallax nudge on mobile
-      state.tiltTargetX = ((x / rect.width) - 0.5) * 1.4;
-      state.tiltTargetY = ((y / rect.height) - 0.5) * 1.4;
+      state.tiltTargetX = Math.max(-1, Math.min(1, ((x / rect.width) - 0.5) * 2.2));
+      state.tiltTargetY = Math.max(-1, Math.min(1, ((y / rect.height) - 0.5) * 2.2));
     });
+
+    cavityEl.addEventListener("pointermove", (e) => {
+      if (!state.isTouchingStage) return;
+      state.lastPointerMove = performance.now();
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      state.tiltTargetX = Math.max(-1, Math.min(1, ((x / rect.width) - 0.5) * 2.4));
+      state.tiltTargetY = Math.max(-1, Math.min(1, ((y / rect.height) - 0.5) * 2.4));
+    });
+
+    function endStageTouch() {
+      state.isTouchingStage = false;
+    }
+    cavityEl.addEventListener("pointerup", endStageTouch);
+    cavityEl.addEventListener("pointercancel", endStageTouch);
+    cavityEl.addEventListener("pointerleave", endStageTouch);
 
     // Buttons
     const btnMute = document.getElementById("btn-mute");
@@ -3100,7 +3204,7 @@
       // Render all visual layers
       renderAmbient(now);
       renderStageCanvases(now, dt);
-      updateParallaxAndMechanics(dt);
+      updateParallaxAndMechanics(dt, now);
       combVisualizer.render(dt, isPlaying ? (0.45 + state.springTension * 0.9) : 0);
 
       requestAnimationFrame(mainLoop);
