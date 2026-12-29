@@ -113,7 +113,140 @@
       font-family: var(--font-sans);
       font-size: 10.5px;
       letter-spacing: 0.1em;
-      color: rgba(244, 214, 148, 0.82);
+      color: rgba(244, 214, 148, 0.85);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .countdown-strip:hover {
+      color: #fff2ce;
+    }
+
+    /* Final 10-Second Midnight Countdown Overlay inside Shadowbox */
+    .midnight-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 48%, rgba(18, 12, 26, 0.52) 0%, rgba(8, 7, 15, 0.72) 100%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .midnight-overlay.active {
+      opacity: 1;
+    }
+
+    .midnight-num {
+      font-size: clamp(64px, 16vw, 118px);
+      font-weight: 600;
+      line-height: 1;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffe094 52%, #e89b46 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 28px rgba(255, 206, 118, 0.85));
+      transform: scale(1);
+    }
+
+    .midnight-num.pop {
+      animation: numPop 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes numPop {
+      0% { transform: scale(1.42); opacity: 0.2; }
+      35% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.96); opacity: 0.94; }
+    }
+
+    .midnight-sub {
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: clamp(11px, 2.6vw, 14px);
+      letter-spacing: 0.28em;
+      color: #ffeec8;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    /* 2027 Midnight Time Capsule Modal */
+    .capsule-card {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 208, 124, 0.22), transparent 52%),
+        linear-gradient(160deg, #241524 0%, #140f1c 60%, #0d0c15 100%);
+      border: 1px solid rgba(244, 214, 148, 0.44);
+      padding: 28px 24px 24px;
+      text-align: center;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.86), 0 0 40px rgba(255, 190, 102, 0.14);
+    }
+
+    .capsule-card .modal-close-btn {
+      color: var(--brass-bright);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(244, 214, 148, 0.28);
+    }
+
+    .capsule-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: radial-gradient(circle at 35% 30%, #ffeab5 0%, #c99241 62%, #754e1a 100%);
+      box-shadow: 0 0 24px rgba(255, 206, 118, 0.42), inset 0 2px 4px rgba(255, 250, 232, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #241407;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .capsule-timer-box {
+      margin: 14px auto;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 224, 160, 0.07);
+      border: 1px solid rgba(244, 214, 148, 0.28);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #ffe3a3;
+    }
+
+    .capsule-body {
+      margin: 14px 0;
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: #f3e6d0;
+      text-align: left;
+      white-space: pre-line;
+      letter-spacing: 0.04em;
+    }
+
+    .capsule-secret-voucher {
+      margin: 14px 0 18px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(244, 214, 148, 0.16), rgba(232, 118, 92, 0.12));
+      border: 1px dashed rgba(255, 218, 142, 0.62);
+      color: #fff2d4;
+      font-size: 13.5px;
+      line-height: 1.75;
+      letter-spacing: 0.04em;
+      text-align: left;
+    }
+
+    .capsule-secret-tag {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: #ffd98a;
+      margin-bottom: 5px;
     }
 
     .countdown-dot {
@@ -1415,7 +1548,7 @@
       <div class="title-group">
         <span class="title-kicker">EDITION 2027 · PAPER-CUT MUSIC BOX</span>
         <h1 class="title-main" id="page-heading">给彤彤的 2027 光影纸雕八音盒</h1>
-        <div class="countdown-strip" id="countdown-strip">
+        <div class="countdown-strip" id="countdown-strip" title="点击查看 2027 零点时间胶囊">
           <span class="countdown-dot"></span>
           <span id="countdown-text">距 2027 零点 · 计算中...</span>
         </div>
@@ -1807,6 +1940,12 @@
           <!-- Secret Whisper Bubble above the Bench Couple -->
           <div class="couple-whisper" id="couple-whisper"></div>
 
+          <!-- Final 10-Second 2027 Midnight Countdown Overlay -->
+          <div class="midnight-overlay" id="midnight-overlay">
+            <div class="midnight-num" id="midnight-num">10</div>
+            <div class="midnight-sub" id="midnight-sub">即将与彤彤跨入 2027</div>
+          </div>
+
           <!-- Invisible Interactive Hotspots for Moon Wish & Couple Heartbeat -->
           <button type="button" class="stage-hotspot hotspot-moon" id="hotspot-moon" title="点击弯月，写下彤彤的 2027 许愿星灯" aria-label="对月亮许愿"></button>
           <button type="button" class="stage-hotspot hotspot-couple" id="hotspot-couple" title="轻点山坡上的两个人，听悄悄话" aria-label="轻点两人剪影"></button>
@@ -1978,10 +2117,47 @@
         </svg>
         <span>印制 2027 专属跨年票根</span>
       </button>
+      <button class="btn-brass" id="btn-open-capsule">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 22h14"></path>
+          <path d="M5 2h14"></path>
+          <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path>
+          <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path>
+        </svg>
+        <span id="open-capsule-label">2027 零点时间胶囊</span>
+      </button>
     </section>
 
     <p class="footer-tip">隐藏玩法：点击弯月许愿（自动印进票根）· 轻点山坡两人听悄悄话 · 点底部黄铜铭牌可 3D 翻转看盒背齿轮</p>
   </main>
+
+  <!-- 2027 Midnight Time Capsule Modal -->
+  <div class="modal-backdrop" id="capsule-modal">
+    <div class="modal-card capsule-card">
+      <button class="modal-close-btn" data-close="capsule-modal" aria-label="关闭">×</button>
+      <div class="capsule-emblem" id="capsule-emblem">⌛</div>
+      <div class="ticket-title" id="capsule-title">2027 零点时间胶囊 · 封印中</div>
+      <div class="ticket-subtitle" id="capsule-subtitle">将在 2027 年 1 月 1 日 00:00:00 自动为彤彤解封</div>
+      <div id="capsule-locked-view">
+        <div class="capsule-timer-box" id="capsule-timer-box">-- 天 --:--:--</div>
+        <p class="capsule-body" style="text-align:center;color:#d6c7b4;">这是专门留给 2027 第一秒的秘密胶囊。
+跨年夜最后 10 秒记得把声音打开，和这只八音盒一起倒数跨进 2027，零点钟声响起的那一刻会自动解封哦。</p>
+      </div>
+      <div id="capsule-unlocked-view" style="display:none;">
+        <div class="capsule-body" id="capsule-note"></div>
+        <div class="capsule-secret-voucher">
+          <span class="capsule-secret-tag">✦ 2027 第一秒限定暗号凭证</span>
+          <span id="capsule-voucher-text"></span>
+        </div>
+        <div class="ticket-actions">
+          <button type="button" class="btn-brass" id="btn-replay-midnight">
+            <span>✧</span>
+            <span>再放一场零点烟花雨</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Moon Wish Modal -->
   <div class="modal-backdrop" id="wish-modal">
@@ -2088,6 +2264,18 @@
       // 终极隐藏彩蛋：翻转八音盒背面刻着的秘密 P.S.
       secretBackNote: "如果彤彤翻到了八音盒背面，说明你真的很认真地在看这个小礼物——偷偷加赠一个终极隐藏特权：把这页截图发给我，2027 年随时可凭此图无条件实现一个心愿，永久有效。",
 
+      // 2027.01.01 00:00:00 零点解封的时间胶囊正文
+      midnightCapsuleNote: `2027 年的第一秒，零点钟声刚刚落下。
+
+很高兴，跨越 2026 到 2027 的这一刻，我心里第一个想到、也最想一起迎接新年的人，依然是彤彤。
+
+愿这一年里的每一场风雪都替你绕道，每一束烟花都为你盛开；无论未来有多少个 365 天，我都想继续做站在你身边的那个人。
+
+2027，新年快乐，我的彤彤！`,
+
+      // 零点解封后的专属暗号凭证
+      midnightVoucherText: "零点暗号：「2027 的第一秒我在这里」——把这句话发给我，或现在直接抱抱我，立刻解锁 2027 第一份神秘新年礼物！",
+
       // 轻点山坡上两人剪影时轮播的 6 句隐藏悄悄话
       coupleWhispers: [
         "偷偷看你的时候，连雪都变慢了 ♡",
@@ -2144,6 +2332,9 @@
     document.getElementById("cert-title").textContent = `致${GIFT_CONFIG.girlfriendName} · 隐藏暗格彩蛋`;
     document.getElementById("cert-secret").textContent = GIFT_CONFIG.secretBackNote;
     document.getElementById("cert-sign").textContent = `— ${GIFT_CONFIG.senderSignature}`;
+    document.getElementById("capsule-note").textContent = GIFT_CONFIG.midnightCapsuleNote;
+    document.getElementById("capsule-voucher-text").textContent = GIFT_CONFIG.midnightVoucherText;
+    document.getElementById("midnight-sub").textContent = `即将与${GIFT_CONFIG.girlfriendName}跨入 2027`;
 
     /* =========================================================================
        STATE & CORE PARAMETERS
@@ -2672,6 +2863,7 @@
     const lanterns = [];
     const wishLanterns = [];
     const heartRipples = [];
+    const goldenRain = [];
     const snowflakes = [];
     const clickSparks = [];
 
@@ -2817,15 +3009,29 @@
       audioEngine.playFireworkPop();
     }
 
-    function launchWishLantern(wishText) {
+    function launchWishLantern(wishText, nx = null) {
       wishLanterns.push({
         text: wishText,
-        x: 0.50 + (Math.random() - 0.5) * 0.18,
+        x: nx !== null ? nx : (0.50 + (Math.random() - 0.5) * 0.22),
         y: 0.86,
         vy: 0.044,
         phase: Math.random() * Math.PI * 2,
         life: 1
       });
+    }
+
+    function spawnGoldenRain(count = 70) {
+      for (let i = 0; i < count; i++) {
+        goldenRain.push({
+          x: Math.random() * stageW,
+          y: -Math.random() * stageH * 0.75,
+          vy: 58 + Math.random() * 68,
+          vx: (Math.random() - 0.5) * 20,
+          len: 6 + Math.random() * 11,
+          life: 1,
+          color: i % 3 === 0 ? "#fff6da" : (i % 3 === 1 ? "#ffd57a" : "#ffb3a7")
+        });
+      }
     }
 
     function spawnShootingStar() {
@@ -3069,8 +3275,32 @@
         }
       }
 
-      // ---- 3. FRONT CANVAS: INTERACTIVE WISHING SPARKS, WISH LANTERNS & HEART RIPPLES ----
+      // ---- 3. FRONT CANVAS: INTERACTIVE WISHING SPARKS, WISH LANTERNS, GOLDEN RAIN & HEART RIPPLES ----
       frontCtx.clearRect(0, 0, w, h);
+
+      // Shimmering Golden Stardust Rain (2027 Midnight Ceremony)
+      for (let i = goldenRain.length - 1; i >= 0; i--) {
+        const gr = goldenRain[i];
+        gr.x += gr.vx * dt;
+        gr.y += gr.vy * dt;
+        if (gr.y > h + 20) {
+          gr.life -= dt * 2.5;
+        }
+        if (gr.life <= 0) {
+          goldenRain.splice(i, 1);
+          continue;
+        }
+        frontCtx.save();
+        frontCtx.globalAlpha = Math.max(0, gr.life * 0.85);
+        frontCtx.strokeStyle = gr.color;
+        frontCtx.lineWidth = 1.6;
+        frontCtx.lineCap = "round";
+        frontCtx.beginPath();
+        frontCtx.moveTo(gr.x, gr.y);
+        frontCtx.lineTo(gr.x - gr.vx * 0.06, gr.y - gr.len);
+        frontCtx.stroke();
+        frontCtx.restore();
+      }
 
       // Expanding rose-gold heartbeat ripples around couple
       for (let i = heartRipples.length - 1; i >= 0; i--) {
@@ -3314,7 +3544,7 @@
       if (state.keyAngle - state.lastRatchetAngle >= 28) {
         state.lastRatchetAngle = state.keyAngle;
         audioEngine.playRatchetClick();
-        if (navigator.vibrate) {
+        if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) {
           try { navigator.vibrate(6); } catch (_) {}
         }
       }
@@ -3623,31 +3853,161 @@
       spawnHeartFirework(0.50, 0.25);
     });
 
-    // 5. Live 2027 Countdown Clock (2027-01-01 00:00:00 CST)
+    // 5. Live 2027 Countdown Clock, Final 10s Ceremony, Midnight Time Capsule & ?test=midnight Rehearsal
     const countdownTextEl = document.getElementById("countdown-text");
-    const target2027 = new Date("2027-01-01T00:00:00+08:00").getTime();
+    const midnightOverlayEl = document.getElementById("midnight-overlay");
+    const midnightNumEl = document.getElementById("midnight-num");
+    const midnightSubEl = document.getElementById("midnight-sub");
+    const capsuleTitleEl = document.getElementById("capsule-title");
+    const capsuleSubtitleEl = document.getElementById("capsule-subtitle");
+    const capsuleEmblemEl = document.getElementById("capsule-emblem");
+    const capsuleTimerBoxEl = document.getElementById("capsule-timer-box");
+    const capsuleLockedViewEl = document.getElementById("capsule-locked-view");
+    const capsuleUnlockedViewEl = document.getElementById("capsule-unlocked-view");
+    const openCapsuleLabelEl = document.getElementById("open-capsule-label");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isMidnightPreview = urlParams.get("test") === "midnight";
+    const target2027 = isMidnightPreview
+      ? Date.now() + 10600
+      : new Date("2027-01-01T00:00:00+08:00").getTime();
+
+    let lastCountdownSec = -1;
+
+    function syncCapsuleModalState() {
+      const unlocked = state.midnightBurstDone || Date.now() >= target2027;
+      capsuleLockedViewEl.style.display = unlocked ? "none" : "block";
+      capsuleUnlockedViewEl.style.display = unlocked ? "block" : "none";
+      if (unlocked) {
+        capsuleEmblemEl.textContent = "✦";
+        capsuleTitleEl.textContent = "2027 时间胶囊 · 已解封";
+        capsuleSubtitleEl.textContent = `专属于${GIFT_CONFIG.girlfriendName}的 2027 第一秒限定彩蛋`;
+        openCapsuleLabelEl.textContent = "已解封 · 2027 时间胶囊";
+      } else {
+        capsuleEmblemEl.textContent = "⌛";
+        capsuleTitleEl.textContent = "2027 零点时间胶囊";
+        capsuleSubtitleEl.textContent = `封印中 · 将在 2027.01.01 00:00 自动解封`;
+        openCapsuleLabelEl.textContent = "2027 零点时间胶囊";
+      }
+    }
+
+    function runMidnightFireworkSymphony() {
+      spawnGoldenRain(90);
+      spawnHeartFirework(0.50, 0.28);
+      const schedule = [
+        [320, () => spawnFirework(0.24, 0.22, true)],
+        [720, () => spawnFirework(0.76, 0.22, true)],
+        [1200, () => { spawnHeartFirework(0.36, 0.26); launchWishLantern("✦ 2027 新年快乐", 0.24); }],
+        [1750, () => { spawnFirework(0.64, 0.20, true); spawnGoldenRain(60); }],
+        [2350, () => { spawnHeartFirework(0.50, 0.24); launchWishLantern("♡ 岁岁常欢愉", 0.76); }],
+        [3050, () => spawnFirework(0.28, 0.25, true)],
+        [3650, () => { spawnFirework(0.72, 0.24, true); launchWishLantern("✦ 万事皆顺意", 0.26); }],
+        [4400, () => { spawnHeartFirework(0.50, 0.28); launchWishLantern(`♡ 永远偏向${GIFT_CONFIG.girlfriendName}`, 0.74); }],
+        [5400, () => spawnFirework(0.38, 0.20, true)],
+        [6300, () => spawnFirework(0.62, 0.20, true)]
+      ];
+      schedule.forEach(([ms, fn]) => setTimeout(fn, ms));
+    }
+
+    function triggerMidnightCeremony() {
+      state.midnightBurstDone = true;
+      syncCapsuleModalState();
+
+      // Ensure front stage is visible and fully illuminated in celebratory crimson-gold + 2027 melody
+      if (state.isFlipped) toggleBoxFlip(false);
+      state.storyProgress = 1;
+      state.springTension = 1;
+      state.autoWind = true;
+      btnAutoWind.classList.add("active");
+      winderPulseEl.classList.add("hidden");
+      updateActAndCaptions();
+
+      state.melodyIndex = 2; // 《2027 零点庆典》
+      audioEngine.setMelody(2);
+      melodyLabelEl.textContent = audioEngine.melodies[2].name;
+
+      state.themeIndex = 3; // 「绯红跨年」
+      applyLightTheme(3);
+
+      // Flash "2027!" briefly in overlay then clear for unobstructed firework symphony
+      midnightNumEl.textContent = "2027";
+      midnightSubEl.textContent = `新年快乐，${GIFT_CONFIG.girlfriendName}！`;
+      midnightNumEl.classList.remove("pop");
+      void midnightNumEl.offsetWidth;
+      midnightNumEl.classList.add("pop");
+      midnightOverlayEl.classList.add("active");
+      setTimeout(() => midnightOverlayEl.classList.remove("active"), 1850);
+
+      audioEngine.playFinaleBellChord();
+      runMidnightFireworkSymphony();
+
+      // Auto-unseal and reveal the exclusive 2027 Time Capsule after admiring the fireworks!
+      setTimeout(() => {
+        syncCapsuleModalState();
+        openModal("capsule-modal");
+      }, 4200);
+    }
+
+    function openCapsuleModal() {
+      audioEngine.init();
+      audioEngine.playSparkleChime(true);
+      syncCapsuleModalState();
+      openModal("capsule-modal");
+    }
+
+    document.getElementById("countdown-strip").addEventListener("click", openCapsuleModal);
+    document.getElementById("btn-open-capsule").addEventListener("click", openCapsuleModal);
+    document.getElementById("btn-replay-midnight").addEventListener("click", () => {
+      audioEngine.init();
+      closeModal("capsule-modal");
+      audioEngine.playFinaleBellChord();
+      runMidnightFireworkSymphony();
+    });
 
     function updateCountdown() {
       const diff = target2027 - Date.now();
       if (diff <= 0) {
         countdownTextEl.textContent = `✦ 已与${GIFT_CONFIG.girlfriendName}跨入 2027 · 新年快乐 ✦`;
         if (!state.midnightBurstDone) {
-          state.midnightBurstDone = true;
-          spawnHeartFirework(0.50, 0.24);
-          setTimeout(() => spawnFirework(0.28, 0.22, false), 300);
-          setTimeout(() => spawnFirework(0.72, 0.22, false), 650);
+          triggerMidnightCeremony();
         }
         return;
       }
-      const totalSec = Math.floor(diff / 1000);
+
+      const totalSec = Math.ceil(diff / 1000);
       const d = Math.floor(totalSec / 86400);
       const h = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
       const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
       const s = String(totalSec % 60).padStart(2, "0");
-      countdownTextEl.textContent = `距 2027 零点 · ${d} 天 ${h}:${m}:${s}`;
+      const tagPrefix = isMidnightPreview ? "[预演] 距 2027 零点" : "距 2027 零点";
+      countdownTextEl.textContent = `${tagPrefix} · ${d} 天 ${h}:${m}:${s}`;
+      capsuleTimerBoxEl.textContent = `${d} 天 ${h} 时 ${m} 分 ${s} 秒`;
+
+      // Final 10-second luminous heartbeat countdown!
+      if (totalSec <= 10 && totalSec >= 1) {
+        if (state.isFlipped) toggleBoxFlip(false);
+        midnightOverlayEl.classList.add("active");
+        if (totalSec !== lastCountdownSec) {
+          lastCountdownSec = totalSec;
+          midnightNumEl.textContent = String(totalSec);
+          midnightSubEl.textContent = totalSec <= 3
+            ? `准备迎接 2027，${GIFT_CONFIG.girlfriendName}！`
+            : `即将与${GIFT_CONFIG.girlfriendName}跨入 2027`;
+          midnightNumEl.classList.remove("pop");
+          void midnightNumEl.offsetWidth;
+          midnightNumEl.classList.add("pop");
+          // Clockwork chime tick (brighter high bell on 3, 2, 1!)
+          const tickTine = totalSec <= 3 ? (14 + (3 - totalSec)) : 10;
+          audioEngine.pluckTine(tickTine, totalSec <= 3 ? 0.95 : 0.65);
+          combVisualizer.triggerTine(tickTine);
+          // Subtle spark burst each second of the final countdown
+          spawnInteractiveSparks(stageW * 0.5, stageH * 0.42);
+        }
+      }
     }
+    syncCapsuleModalState();
     updateCountdown();
-    setInterval(updateCountdown, 1000);
+    setInterval(updateCountdown, 250);
 
     /* =========================================================================
        SECRET BACKPLATE: 3D FLIP + INTERLOCKING BRASS CLOCKWORK GEARS
