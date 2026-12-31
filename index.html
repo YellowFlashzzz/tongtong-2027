@@ -227,26 +227,230 @@
       letter-spacing: 0.04em;
     }
 
-    .capsule-secret-voucher {
-      margin: 14px 0 18px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(244, 214, 148, 0.16), rgba(232, 118, 92, 0.12));
-      border: 1px dashed rgba(255, 218, 142, 0.62);
-      color: #fff2d4;
-      font-size: 13.5px;
-      line-height: 1.75;
+    /* Interactive Gold-Foil Scratch Card inside 2027 Time Capsule */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      margin: 12px 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(244, 214, 148, 0.52);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 210, 128, 0.16), transparent 65%),
+        linear-gradient(155deg, #2b1824 0%, #191224 100%);
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.7), 0 10px 28px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+    }
+
+    .scratch-underlay {
+      padding: 13px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .prize-tile {
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: rgba(255, 232, 182, 0.08);
+      border: 1px solid rgba(244, 214, 148, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .prize-icon {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .prize-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffe3a3;
       letter-spacing: 0.04em;
+    }
+
+    .prize-desc {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      line-height: 1.45;
+      color: #dfd0bc;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.65s ease;
+    }
+
+    #scratch-canvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      color: #d6c3a8;
+    }
+
+    .scratch-quick-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--brass-bright);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Long-Press Fingerprint Contract Seal */
+    .seal-panel {
+      position: relative;
+      margin: 4px 0 16px;
+      padding: 14px 14px 13px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(244, 214, 148, 0.08), rgba(180, 56, 76, 0.09));
+      border: 1px solid rgba(244, 214, 148, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 14px;
       text-align: left;
     }
 
-    .capsule-secret-tag {
-      display: block;
+    .seal-pad {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 206, 140, 0.16) 0%, rgba(24, 14, 22, 0.85) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .seal-pad.holding {
+      transform: scale(0.95);
+      box-shadow: 0 0 24px rgba(255, 190, 128, 0.55);
+    }
+
+    .seal-pad.signed {
+      background: radial-gradient(circle at 35% 30%, #d44d52 0%, #8f1f28 65%, #5c1018 100%);
+      box-shadow: 0 0 22px rgba(224, 82, 92, 0.55), inset 0 2px 4px rgba(255, 204, 204, 0.45);
+    }
+
+    .seal-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .seal-ring-bg {
+      fill: none;
+      stroke: rgba(244, 214, 148, 0.22);
+      stroke-width: 3.5;
+    }
+
+    .seal-ring-progress {
+      fill: none;
+      stroke: #ffd98a;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 213.6;
+      stroke-dashoffset: 213.6;
+    }
+
+    .seal-scan-line {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ffe49c, transparent);
+      box-shadow: 0 0 8px #ffd070;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seal-pad.holding .seal-scan-line {
+      opacity: 1;
+      animation: scanSweep 0.75s ease-in-out infinite alternate;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 14px; }
+      100% { top: 60px; }
+    }
+
+    .fingerprint-svg {
+      width: 38px;
+      height: 38px;
+      color: #f4d294;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .seal-pad.signed .fingerprint-svg {
+      color: #fff0cc;
+      transform: scale(1.06);
+    }
+
+    .seal-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .seal-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fff2d6;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .seal-desc {
       font-family: var(--font-sans);
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      color: #ffd98a;
-      margin-bottom: 5px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: #d7c5b0;
+    }
+
+    .seal-stamp-badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(214, 76, 86, 0.24);
+      border: 1px solid rgba(255, 168, 168, 0.52);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      color: #ffd9d2;
+      white-space: nowrap;
     }
 
     .countdown-dot {
@@ -2328,15 +2532,47 @@
 跨年夜最后 10 秒记得把声音打开，和这只八音盒一起倒数跨进 2027，零点钟声响起的那一刻会自动解封哦。</p>
       </div>
       <div id="capsule-unlocked-view" style="display:none;">
-        <div class="capsule-body" id="capsule-note"></div>
-        <div class="capsule-secret-voucher">
-          <span class="capsule-secret-tag">✦ 2027 第一秒限定暗号凭证</span>
-          <span id="capsule-voucher-text"></span>
+        <!-- Step 1: Real Gold-Foil Scratch-Off Blind Box -->
+        <div class="scratch-stage" id="scratch-stage">
+          <div class="scratch-underlay" id="scratch-underlay"></div>
+          <canvas id="scratch-canvas"></canvas>
         </div>
+        <div class="scratch-status-row">
+          <span id="scratch-status-text">✦ 手指刮开金箔，解锁三重盲盒礼</span>
+          <button type="button" class="scratch-quick-btn" id="btn-scratch-reveal">一键全刮开</button>
+        </div>
+
+        <!-- Step 2: Long-Press Fingerprint Contract Seal -->
+        <div class="seal-panel">
+          <button type="button" class="seal-pad" id="seal-pad" aria-label="长按指纹签收 2027 契约">
+            <svg class="seal-ring-svg" viewBox="0 0 76 76">
+              <circle class="seal-ring-bg" cx="38" cy="38" r="34"></circle>
+              <circle class="seal-ring-progress" id="seal-ring-progress" cx="38" cy="38" r="34"></circle>
+            </svg>
+            <div class="seal-scan-line"></div>
+            <svg class="fingerprint-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M12 11a2 2 0 0 1 2 2c0 2.5-.5 4.8-1.5 7"></path>
+              <path d="M8.5 13c0-2 1.5-3.8 3.5-3.8s3.5 1.8 3.5 3.8c0 2.8-.6 5.2-1.8 7.4"></path>
+              <path d="M5.8 13.5C5.8 9.6 8.6 6.5 12 6.5s6.2 3.1 6.2 7c0 2.6-.5 5-1.5 7"></path>
+              <path d="M4.2 11.2A8.5 8.5 0 0 1 12 3.8a8.5 8.5 0 0 1 7.8 7.4"></path>
+              <path d="M10 15.5c-.2 1.8-.8 3.4-1.8 4.8"></path>
+            </svg>
+          </button>
+          <div class="seal-copy">
+            <div class="seal-title" id="seal-title">长按指纹 · 签收 2027 契约</div>
+            <div class="seal-desc" id="seal-desc">按住左侧指纹印 1.5 秒盖下彤彤的 2027 专属火漆印章，记录零点签收时刻</div>
+            <span class="seal-stamp-badge" id="seal-stamp-badge" style="display:none;"></span>
+          </div>
+        </div>
+
         <div class="ticket-actions">
-          <button type="button" class="btn-brass" id="btn-replay-midnight">
+          <button type="button" class="btn-brass" id="btn-download-contract">
+            <span>↓</span>
+            <span id="download-contract-label">保存「2027 契约卡」发给我</span>
+          </button>
+          <button type="button" class="btn-ghost" id="btn-replay-midnight">
             <span>✧</span>
-            <span>再放一场零点烟花雨</span>
+            <span>再放烟花雨</span>
           </button>
         </div>
       </div>
@@ -2407,7 +2643,7 @@
     const GIFT_CONFIG = {
       girlfriendName: "彤彤",                        // 她的称呼
       englishPlaque: "FOR TONGTONG · 2027 EDITION",  // 画框底部黄铜铭牌文字
-      senderSignature: "陈熠喆",                     // 信尾落款（同步显示在信件、票根和盒背证书）
+      senderSignature: "你的 2027 专属放映员",        // 信尾落款（可随时改成你的名字）
       letterDate: "2026.12.31 · 23:59 → 2027.01.01",
 
       // 四个上弦阶段在画框下方缓缓浮现的文案
@@ -2448,17 +2684,24 @@
       // 终极隐藏彩蛋：翻转八音盒背面刻着的秘密 P.S.
       secretBackNote: "如果彤彤翻到了八音盒背面，说明你真的很认真地在看这个小礼物——偷偷加赠一个终极隐藏特权：把这页截图发给我，2027 年随时可凭此图无条件实现一个心愿，永久有效。",
 
-      // 2027.01.01 00:00:00 零点解封的时间胶囊正文
-      midnightCapsuleNote: `2027 年的第一秒，零点钟声刚刚落下。
-
-很高兴，跨越 2026 到 2027 的这一刻，我心里第一个想到、也最想一起迎接新年的人，依然是彤彤。
-
-愿这一年里的每一场风雪都替你绕道，每一束烟花都为你盛开；无论未来有多少个 365 天，我都想继续做站在你身边的那个人。
-
-2027，新年快乐，我的彤彤！`,
-
-      // 零点解封后的专属暗号凭证
-      midnightVoucherText: "零点暗号：「2027 的第一秒我在这里」——把这句话发给我，或现在直接抱抱我，立刻解锁 2027 第一份神秘新年礼物！",
+      // 2027.01.01 00:00:00 零点解封：金箔刮刮乐三重盲盒礼（可按心意自由修改！）
+      midnightScratchPrizes: [
+        {
+          icon: "🧧",
+          title: "零点第一份心意",
+          desc: "今晚抱抱 + 2027 第一杯热奶茶"
+        },
+        {
+          icon: "🎟",
+          title: "全年免生气金牌",
+          desc: "2027 无条件先哄彤彤开心"
+        },
+        {
+          icon: "✨",
+          title: "终极心愿直通券",
+          desc: "任选一件新年礼物 · 我买单"
+        }
+      ],
 
       // 轻点山坡上两人剪影时轮播的 6 句隐藏悄悄话
       coupleWhispers: [
@@ -2564,8 +2807,6 @@
     document.getElementById("cert-title").textContent = `致${GIFT_CONFIG.girlfriendName} · 隐藏暗格彩蛋`;
     document.getElementById("cert-secret").textContent = GIFT_CONFIG.secretBackNote;
     document.getElementById("cert-sign").textContent = `— ${GIFT_CONFIG.senderSignature}`;
-    document.getElementById("capsule-note").textContent = GIFT_CONFIG.midnightCapsuleNote;
-    document.getElementById("capsule-voucher-text").textContent = GIFT_CONFIG.midnightVoucherText;
     document.getElementById("midnight-sub").textContent = `即将与${GIFT_CONFIG.girlfriendName}跨入 2027`;
 
     /* =========================================================================
@@ -4423,8 +4664,9 @@
       if (unlocked) {
         capsuleEmblemEl.textContent = "✦";
         capsuleTitleEl.textContent = "2027 时间胶囊 · 已解封";
-        capsuleSubtitleEl.textContent = `专属于${GIFT_CONFIG.girlfriendName}的 2027 第一秒限定彩蛋`;
-        openCapsuleLabelEl.textContent = "已解封 · 2027 时间胶囊";
+        capsuleSubtitleEl.textContent = `刮开金箔盲盒 + 长按指纹，签收彤彤的 2027 第一份礼`;
+        openCapsuleLabelEl.textContent = "已解封 · 2027 刮刮乐盲盒";
+        initScratchCardIfNeeded();
       } else {
         capsuleEmblemEl.textContent = "⌛";
         capsuleTitleEl.textContent = "2027 零点时间胶囊";
@@ -4432,6 +4674,382 @@
         openCapsuleLabelEl.textContent = "2027 零点时间胶囊";
       }
     }
+
+    /* =========================================================================
+       2027 TIME CAPSULE INTERACTIVE ENGINE:
+       1) REAL GOLD-FOIL SCRATCH-OFF BLIND BOX
+       2) LONG-PRESS FINGERPRINT CONTRACT SEAL
+       3) DOWNLOADABLE 2027 SIGNED CONTRACT CARD PNG
+       ========================================================================= */
+    const scratchUnderlayEl = document.getElementById("scratch-underlay");
+    const scratchCanvas = document.getElementById("scratch-canvas");
+    const scratchCtx = scratchCanvas.getContext("2d");
+    const scratchStatusTextEl = document.getElementById("scratch-status-text");
+    const btnScratchRevealEl = document.getElementById("btn-scratch-reveal");
+
+    let scratchInitialized = false;
+    let scratchCleared = false;
+    let isScratching = false;
+    let scratchMoveCount = 0;
+
+    // Populate the 3 prize tiles beneath the gold foil
+    scratchUnderlayEl.innerHTML = GIFT_CONFIG.midnightScratchPrizes.map((p) => `
+      <div class="prize-tile">
+        <div class="prize-icon">${p.icon}</div>
+        <div class="prize-name">${p.title}</div>
+        <div class="prize-desc">${p.desc}</div>
+      </div>
+    `).join("");
+
+    function paintGoldFoilLayer() {
+      const stageRect = document.getElementById("scratch-stage").getBoundingClientRect();
+      if (stageRect.width < 20 || stageRect.height < 20) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = stageRect.width;
+      const h = stageRect.height;
+      scratchCanvas.width = w * dpr;
+      scratchCanvas.height = h * dpr;
+      scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scratchCtx.globalCompositeOperation = "source-over";
+
+      // Brushed luxury champagne gold foil gradient
+      const g = scratchCtx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#d7ab58");
+      g.addColorStop(0.28, "#f8e0a4");
+      g.addColorStop(0.55, "#c5903f");
+      g.addColorStop(0.82, "#f2cf84");
+      g.addColorStop(1, "#a87228");
+      scratchCtx.fillStyle = g;
+      scratchCtx.fillRect(0, 0, w, h);
+
+      // Subtle diagonal metallic grain lines
+      scratchCtx.strokeStyle = "rgba(255, 250, 232, 0.18)";
+      scratchCtx.lineWidth = 1;
+      for (let x = -h; x < w + h; x += 9) {
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(x, 0);
+        scratchCtx.lineTo(x + h, h);
+        scratchCtx.stroke();
+      }
+
+      // Embossed inner frame & prompt
+      scratchCtx.strokeStyle = "rgba(88, 54, 14, 0.36)";
+      scratchCtx.lineWidth = 1.5;
+      scratchCtx.strokeRect(7, 7, w - 14, h - 14);
+
+      scratchCtx.fillStyle = "#3b2308";
+      scratchCtx.textAlign = "center";
+      scratchCtx.textBaseline = "middle";
+      scratchCtx.font = "600 14px 'Songti SC', 'PingFang SC', serif";
+      scratchCtx.fillText(`✦ 刮开金箔 · 揭晓${GIFT_CONFIG.girlfriendName}的 2027 零点盲盒 ✦`, w / 2, h / 2 - 9);
+      scratchCtx.font = "500 11px 'PingFang SC', sans-serif";
+      scratchCtx.fillStyle = "rgba(59, 35, 8, 0.78)";
+      scratchCtx.fillText("用手指在金色涂层上来回涂抹刮开", w / 2, h / 2 + 13);
+      scratchInitialized = true;
+    }
+
+    function initScratchCardIfNeeded() {
+      if (scratchCleared) return;
+      requestAnimationFrame(() => {
+        if (!scratchInitialized) paintGoldFoilLayer();
+      });
+    }
+
+    function finishScratchReveal() {
+      if (scratchCleared) return;
+      scratchCleared = true;
+      scratchCanvas.classList.add("cleared");
+      scratchStatusTextEl.textContent = "✦ 已集齐 2027 零点三重盲盒大礼包！";
+      btnScratchRevealEl.style.display = "none";
+      audioEngine.playFinaleBellChord();
+      spawnHeartFirework(0.5, 0.25);
+    }
+
+    function checkScratchCoverage() {
+      if (scratchCleared) return;
+      try {
+        const img = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+        let transparent = 0;
+        let total = 0;
+        for (let i = 3; i < img.length; i += 64) {
+          total++;
+          if (img[i] < 40) transparent++;
+        }
+        if (total > 0 && transparent / total > 0.42) {
+          finishScratchReveal();
+        }
+      } catch (_) {}
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (scratchCleared) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      scratchCtx.globalCompositeOperation = "destination-out";
+      scratchCtx.beginPath();
+      scratchCtx.arc(x, y, 22, 0, Math.PI * 2);
+      scratchCtx.fill();
+
+      scratchMoveCount++;
+      if (scratchMoveCount % 5 === 0) {
+        audioEngine.playRatchetClick();
+      }
+      if (scratchMoveCount % 14 === 0) {
+        checkScratchCoverage();
+      }
+    }
+
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      audioEngine.init();
+      isScratching = true;
+      scratchCanvas.setPointerCapture(e.pointerId);
+      scratchAt(e.clientX, e.clientY);
+    });
+    scratchCanvas.addEventListener("pointermove", (e) => {
+      if (!isScratching) return;
+      scratchAt(e.clientX, e.clientY);
+    });
+    function endScratch() {
+      if (!isScratching) return;
+      isScratching = false;
+      checkScratchCoverage();
+    }
+    scratchCanvas.addEventListener("pointerup", endScratch);
+    scratchCanvas.addEventListener("pointercancel", endScratch);
+    btnScratchRevealEl.addEventListener("click", () => {
+      audioEngine.init();
+      finishScratchReveal();
+    });
+
+    // ---- Step 2: Long-Press Fingerprint Contract Seal ----
+    const sealPadEl = document.getElementById("seal-pad");
+    const sealRingEl = document.getElementById("seal-ring-progress");
+    const sealTitleEl = document.getElementById("seal-title");
+    const sealDescEl = document.getElementById("seal-desc");
+    const sealStampBadgeEl = document.getElementById("seal-stamp-badge");
+    const SEAL_CIRC = 213.6;
+
+    let sealHolding = false;
+    let sealProgress = 0;
+    let sealSignedTime = "";
+    let sealRafId = null;
+    let sealLastTick = 0;
+    let sealLastChimeStep = 0;
+
+    try {
+      const savedSeal = localStorage.getItem("tongtong_2027_seal_time");
+      if (savedSeal) {
+        sealSignedTime = savedSeal;
+        applySealedUI(savedSeal);
+      }
+    } catch (_) {}
+
+    function formatNowTimestamp() {
+      const d = new Date();
+      const pad2 = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+
+    function applySealedUI(ts) {
+      sealProgress = 1;
+      sealRingEl.style.strokeDashoffset = "0";
+      sealPadEl.classList.remove("holding");
+      sealPadEl.classList.add("signed");
+      sealTitleEl.textContent = `2027 契约 · ${GIFT_CONFIG.girlfriendName}已签收`;
+      sealDescEl.textContent = "三重零点盲盒礼与全年偏爱已生效，快保存契约卡发给我兑现吧！";
+      sealStampBadgeEl.textContent = `✦ 签收：${ts}`;
+      sealStampBadgeEl.style.display = "inline-block";
+    }
+
+    function tickSealHold(now) {
+      if (!sealHolding || sealSignedTime) return;
+      const dt = Math.min(0.05, (now - sealLastTick) / 1000);
+      sealLastTick = now;
+      sealProgress = Math.min(1, sealProgress + dt / 1.25);
+      sealRingEl.style.strokeDashoffset = (SEAL_CIRC * (1 - sealProgress)).toFixed(2);
+
+      const step = Math.floor(sealProgress * 4);
+      if (step > sealLastChimeStep && step < 4) {
+        sealLastChimeStep = step;
+        audioEngine.pluckTine(10 + step * 2, 0.7);
+        if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) {
+          try { navigator.vibrate(10); } catch (_) {}
+        }
+      }
+
+      if (sealProgress >= 1) {
+        sealHolding = false;
+        sealSignedTime = formatNowTimestamp();
+        try { localStorage.setItem("tongtong_2027_seal_time", sealSignedTime); } catch (_) {}
+        applySealedUI(sealSignedTime);
+        audioEngine.playFinaleBellChord();
+        if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) {
+          try { navigator.vibrate([18, 40, 28]); } catch (_) {}
+        }
+        spawnHeartFirework(0.50, 0.26);
+        return;
+      }
+      sealRafId = requestAnimationFrame(tickSealHold);
+    }
+
+    sealPadEl.addEventListener("pointerdown", (e) => {
+      audioEngine.init();
+      if (sealSignedTime) {
+        audioEngine.playSparkleChime(true);
+        return;
+      }
+      sealHolding = true;
+      sealLastTick = performance.now();
+      sealLastChimeStep = 0;
+      sealPadEl.classList.add("holding");
+      sealPadEl.setPointerCapture(e.pointerId);
+      sealRafId = requestAnimationFrame(tickSealHold);
+    });
+
+    function stopSealHold() {
+      if (!sealHolding || sealSignedTime) return;
+      sealHolding = false;
+      sealPadEl.classList.remove("holding");
+      cancelAnimationFrame(sealRafId);
+      sealProgress = 0;
+      sealRingEl.style.strokeDashoffset = String(SEAL_CIRC);
+    }
+    sealPadEl.addEventListener("pointerup", stopSealHold);
+    sealPadEl.addEventListener("pointercancel", stopSealHold);
+
+    // ---- Step 3: Export High-Res 2027 Signed Contract Card PNG ----
+    document.getElementById("btn-download-contract").addEventListener("click", () => {
+      audioEngine.init();
+      audioEngine.playSparkleChime(true);
+      const off = document.createElement("canvas");
+      const W = 900;
+      const H = 1120;
+      off.width = W;
+      off.height = H;
+      const c = off.getContext("2d");
+
+      // Midnight crimson-gold vertical card background
+      const bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#191228");
+      bg.addColorStop(0.5, "#261628");
+      bg.addColorStop(1, "#120f1c");
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      // Subtle starlight dots
+      for (let i = 0; i < 80; i++) {
+        c.fillStyle = `rgba(255, 224, 160, ${0.12 + (i % 5) * 0.08})`;
+        c.beginPath();
+        c.arc((i * 173) % W, (i * 131) % H, (i % 3) + 0.8, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Outer gold double border
+      c.strokeStyle = "rgba(244, 214, 148, 0.65)";
+      c.lineWidth = 3;
+      c.strokeRect(36, 36, W - 72, H - 72);
+      c.strokeStyle = "rgba(244, 214, 148, 0.28)";
+      c.lineWidth = 1.5;
+      c.strokeRect(48, 48, W - 96, H - 96);
+
+      // Header
+      c.textAlign = "center";
+      c.fillStyle = "#e7be73";
+      c.font = "600 20px 'PingFang SC', sans-serif";
+      c.fillText("2027 FIRST-SECOND OFFICIAL CONTRACT · NO. 001", W / 2, 118);
+
+      const tg = c.createLinearGradient(0, 145, 0, 210);
+      tg.addColorStop(0, "#fff8e4");
+      tg.addColorStop(1, "#e7b562");
+      c.fillStyle = tg;
+      c.font = "600 54px 'Songti SC', 'STSong', serif";
+      c.fillText(`2027 零点偏爱契约`, W / 2, 192);
+
+      c.fillStyle = "#e6d4be";
+      c.font = "400 24px 'PingFang SC', sans-serif";
+      c.fillText(`专属持有人：${GIFT_CONFIG.girlfriendName}  ·  履行人：${GIFT_CONFIG.senderSignature}`, W / 2, 248);
+
+      // Divider
+      c.strokeStyle = "rgba(244, 214, 148, 0.35)";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(96, 286);
+      c.lineTo(W - 96, 286);
+      c.stroke();
+
+      // 3 Scratched Midnight Gifts
+      c.textAlign = "left";
+      c.fillStyle = "#ffd98a";
+      c.font = "600 22px 'PingFang SC', sans-serif";
+      c.fillText("✦ 已刮开解锁 · 2027 零点三重盲盒特权", 96, 344);
+
+      GIFT_CONFIG.midnightScratchPrizes.forEach((p, idx) => {
+        const y = 376 + idx * 124;
+        c.fillStyle = "rgba(255, 228, 174, 0.08)";
+        c.strokeStyle = "rgba(244, 214, 148, 0.36)";
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.roundRect(96, y, W - 192, 102, 14);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = "#fff4dd";
+        c.font = "600 28px 'Songti SC', 'PingFang SC', serif";
+        c.fillText(`${p.icon}  ${p.title}`, 128, y + 46);
+        c.fillStyle = "#dfd0bc";
+        c.font = "400 21px 'PingFang SC', sans-serif";
+        c.fillText(p.desc, 128, y + 82);
+      });
+
+      // Moon wish if present
+      if (state.userWish) {
+        c.fillStyle = "#ffe29e";
+        c.font = "500 22px 'Songti SC', 'PingFang SC', serif";
+        c.fillText(`☾ ${GIFT_CONFIG.girlfriendName}的 2027 月亮许愿：${state.userWish}`, 96, 804);
+      }
+
+      // Crimson-Gold Signed Wax Seal Stamp
+      const signedAt = sealSignedTime || formatNowTimestamp();
+      c.save();
+      c.translate(W - 210, 932);
+      c.rotate(-0.14);
+      const sealG = c.createRadialGradient(-16, -16, 10, 0, 0, 84);
+      sealG.addColorStop(0, "#dc5258");
+      sealG.addColorStop(0.65, "#942029");
+      sealG.addColorStop(1, "#5c1018");
+      c.fillStyle = sealG;
+      c.beginPath();
+      c.arc(0, 0, 82, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = "#f6d490";
+      c.lineWidth = 3;
+      c.beginPath();
+      c.arc(0, 0, 72, 0, Math.PI * 2);
+      c.stroke();
+      c.textAlign = "center";
+      c.fillStyle = "#fff1cc";
+      c.font = "600 24px 'Songti SC', serif";
+      c.fillText(sealSignedTime ? "指纹已签收" : "2027 有效", 0, -6);
+      c.font = "500 18px 'PingFang SC', sans-serif";
+      c.fillText(`${GIFT_CONFIG.girlfriendName} 专属`, 0, 26);
+      c.restore();
+
+      // Left signing metadata
+      c.textAlign = "left";
+      c.fillStyle = "#f3e2c4";
+      c.font = "600 22px 'Songti SC', serif";
+      c.fillText(sealSignedTime ? "状态：已按印生效（永久有效）" : "状态：2027 零点特权已解锁", 96, 902);
+      c.fillStyle = "#cbb89f";
+      c.font = "400 19px 'PingFang SC', sans-serif";
+      c.fillText(`签收时刻：${signedAt}`, 96, 942);
+      c.fillText("把这张契约卡发给我，随时兑现以上全部特权 ♡", 96, 982);
+
+      const link = document.createElement("a");
+      link.download = `2027-零点偏爱契约卡-${GIFT_CONFIG.girlfriendName}.png`;
+      link.href = off.toDataURL("image/png");
+      link.click();
+    });
 
     function runMidnightFireworkSymphony() {
       spawnGoldenRain(90);
