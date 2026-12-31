@@ -1056,6 +1056,142 @@
       background: var(--brass-bright);
     }
 
+    /* 2027 365-Day Daily Starlight Slip Modal */
+    .daily-card-modal {
+      background:
+        radial-gradient(circle at 82% 14%, rgba(255, 214, 140, 0.16), transparent 50%),
+        linear-gradient(165deg, #1b1526 0%, #100d18 100%);
+      border: 1px solid rgba(244, 214, 148, 0.38);
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 32px 86px rgba(0, 0, 0, 0.86);
+    }
+
+    .daily-card-modal .modal-close-btn {
+      color: var(--brass-bright);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(244, 214, 148, 0.28);
+    }
+
+    .daily-slip-frame {
+      margin: 14px 0 12px;
+      padding: 20px 18px 16px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 218, 148, 0.14), transparent 62%),
+        linear-gradient(160deg, #24192d 0%, #161224 100%);
+      border: 1px solid rgba(244, 214, 148, 0.42);
+      box-shadow: inset 0 0 0 4px rgba(244, 214, 148, 0.06), 0 14px 30px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .daily-slip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: #d9c4a4;
+      margin-bottom: 12px;
+    }
+
+    .daily-day-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(244, 214, 148, 0.14);
+      border: 1px solid rgba(244, 214, 148, 0.34);
+      color: var(--brass-bright);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .daily-glyph {
+      font-size: 26px;
+      color: #ffe39e;
+      text-shadow: 0 0 16px rgba(255, 212, 128, 0.65);
+      margin-bottom: 8px;
+    }
+
+    .daily-special-tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(235, 134, 146, 0.2);
+      border: 1px solid rgba(255, 186, 192, 0.45);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #ffdce0;
+    }
+
+    .daily-quote {
+      font-size: 15.5px;
+      line-height: 1.92;
+      color: #fff4df;
+      letter-spacing: 0.05em;
+      margin: 4px 0 14px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .daily-yi-line {
+      padding-top: 10px;
+      border-top: 1px dashed rgba(244, 214, 148, 0.28);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: #e4cfa9;
+      letter-spacing: 0.06em;
+    }
+
+    .mood-aid-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mood-aid-label {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      color: #b8a590;
+      margin-right: 2px;
+    }
+
+    .mood-chip {
+      appearance: none;
+      border: 1px solid rgba(244, 214, 148, 0.24);
+      background: rgba(255, 240, 214, 0.05);
+      color: #e8d8c0;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mood-chip:hover, .mood-chip.active {
+      border-color: rgba(255, 216, 144, 0.65);
+      background: rgba(244, 214, 148, 0.18);
+      color: #fff5e0;
+    }
+
+    .daily-keep-tip {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      color: rgba(206, 190, 168, 0.68);
+      letter-spacing: 0.04em;
+    }
+
     /* Moon Wish Modal */
     .wish-card {
       background:
@@ -2449,6 +2585,10 @@
             <span>☾</span>
             <span>对月亮许愿</span>
           </button>
+          <button class="btn-ghost" id="btn-daily" title="2027 每日星光签：365 天每天一句专属温暖">
+            <span>☀</span>
+            <span>每日星光签</span>
+          </button>
           <button class="btn-ghost" id="btn-firework" title="在纸雕夜空中放飞一束新年烟花">
             <span>✧</span>
             <span>放烟花</span>
@@ -2485,6 +2625,41 @@
 
     <p class="footer-tip">隐藏彩蛋：划弹钢片音梳 · 长按夜空聚星拼字 · 点弯月/摩天轮/小火车/两人剪影/底部铭牌各有惊喜</p>
   </main>
+
+  <!-- 2027 365-Day Daily Starlight Slip Modal -->
+  <div class="modal-backdrop" id="daily-modal">
+    <div class="modal-card daily-card-modal">
+      <button class="modal-close-btn" data-close="daily-modal" aria-label="关闭">×</button>
+      <div class="ticket-title">2027 每日星光签</div>
+      <div class="ticket-subtitle">整整 365 天，每天打开都有一句写给彤彤的新句子</div>
+
+      <div class="daily-slip-frame" id="daily-slip-frame">
+        <div class="daily-slip-top">
+          <span id="daily-date-label">2027.01.01 星期五</span>
+          <span class="daily-day-badge" id="daily-day-badge">2027 · 第 001 / 365 天</span>
+        </div>
+        <div class="daily-glyph" id="daily-glyph">✦</div>
+        <div class="daily-special-tag" id="daily-special-tag" style="display:none;"></div>
+        <div class="daily-quote" id="daily-quote"></div>
+        <div class="daily-yi-line" id="daily-yi-line"></div>
+      </div>
+
+      <div class="mood-aid-bar">
+        <button type="button" class="mood-chip active" data-mood="today">✦ 今日星光</button>
+        <button type="button" class="mood-chip" data-mood="tired">有点累</button>
+        <button type="button" class="mood-chip" data-mood="sad">小委屈</button>
+        <button type="button" class="mood-chip" data-mood="hug">想抱抱</button>
+      </div>
+
+      <div class="ticket-actions">
+        <button type="button" class="btn-brass" id="btn-save-daily">
+          <span>↓</span>
+          <span>保存今日星光签</span>
+        </button>
+      </div>
+      <p class="daily-keep-tip">收藏此网页，2027 每天都能拆一张新签</p>
+    </div>
+  </div>
 
   <!-- 2026 Vintage Filmstrip Memory Album Modal (Inside Ferris Wheel) -->
   <div class="modal-backdrop" id="film-modal">
@@ -5168,6 +5343,378 @@
     syncCapsuleModalState();
     updateCountdown();
     setInterval(updateCountdown, 250);
+
+    /* =========================================================================
+       2027 365-DAY DAILY STARLIGHT CALENDAR & MOOD FIRST-AID ENGINE
+       ========================================================================= */
+    const DAILY_SPECIAL_DATES = {
+      "2026-12-31": {
+        tag: "✦ 跨年夜特别签",
+        glyph: "☾",
+        quote: "2026 的最后一页，幸好这一年最温柔的章节都写着彤彤的名字。今晚别急着睡，我们一起接住 2027 的第一秒。",
+        yi: "今日宜：把 2026 的疲惫放下、和喜欢的人一起倒数"
+      },
+      "2027-01-01": {
+        tag: "✦ 2027 元旦限定",
+        glyph: "☀",
+        quote: "2027 的第 1 天。这一卷全新的 365 天，我已经把所有的温柔、耐心与偏爱，提前为你留好位子了。",
+        yi: "今日宜：睡个好觉、迎着新年第一束光笑一笑"
+      },
+      "2027-02-05": {
+        tag: "✦ 除夕守岁限定",
+        glyph: "🏮",
+        quote: "万家灯火团圆夜，愿彤彤新岁平安顺遂，身旁常有烟火气，心里永远亮着一盏暖灯。",
+        yi: "今日宜：吃顿热腾腾的年夜饭、平安喜乐守岁"
+      },
+      "2027-02-06": {
+        tag: "✦ 2027 新春大年初一",
+        glyph: "✦",
+        quote: "新春快乐，彤彤！愿新的一年像今天一样明朗轻快，所有好消息都排队奔向你。",
+        yi: "今日宜：把烦恼留在去年、开心迎接新岁"
+      },
+      "2027-02-14": {
+        tag: "♡ 情人节限定",
+        glyph: "♥",
+        quote: "浪漫从来不只是今天的事，但今天还是想认认真真再说一遍：遇见彤彤，是我这辈子最幸运的巧合。",
+        yi: "今日宜：牵紧手、慢慢散步、把今天过成电影"
+      },
+      "2027-03-08": {
+        tag: "✿ 三八节限定",
+        glyph: "✿",
+        quote: "愿彤彤先成为自由舒展、闪闪发光的自己，永远不必迎合世界，只需按你喜欢的节奏长大。",
+        yi: "今日宜：理直气壮地夸奖自己、去做喜欢的小事"
+      },
+      "2027-05-20": {
+        tag: "♡ 520 专属彩蛋",
+        glyph: "♥",
+        quote: "如果喜欢有声音，那一定是八音盒里永不停歇的旋律。520，谢谢你一直站在我的光里。",
+        yi: "今日宜：回头看一眼，我一直在偏向你这边"
+      },
+      "2027-06-01": {
+        tag: "✦ 儿童节限定",
+        glyph: "★",
+        quote: "不管长到多少岁，外面有多需要当大人，在我面前彤彤永远可以放心做个被宠着的小朋友。",
+        yi: "今日宜：保留一点天真、允许自己偶尔任性"
+      },
+      "2027-08-08": {
+        tag: "☾ 2027 七夕星河限定",
+        glyph: "☾",
+        quote: "银河再远，也比不上你在身边的温度。七夕快乐，愿今夜的每一颗星星都替我抱抱彤彤。",
+        yi: "今日宜：抬头看一会儿夏夜星空、一起许个小愿"
+      },
+      "2027-09-15": {
+        tag: "☾ 2027 中秋满月限定",
+        glyph: "🌕",
+        quote: "今晚的月亮很圆，但我更偏心此刻抬头看月亮的彤彤。中秋快乐，愿我们人月两团圆。",
+        yi: "今日宜：赏月、吹吹晚风、把温柔说给彼此听"
+      },
+      "2027-12-25": {
+        tag: "❄ 圣诞夜限定",
+        glyph: "❄",
+        quote: "冬天的风很冷，但想到彤彤的时候心里总是暖的。圣诞快乐，愿你永远被温柔和奇迹包围。",
+        yi: "今日宜：喝一杯热饮、裹紧围巾、等一场冬雪"
+      },
+      "2027-12-31": {
+        tag: "✦ 第 365 天 · 岁末收官",
+        glyph: "✦",
+        quote: "不知不觉，这只小小的八音盒陪彤彤走完了整整 365 天。谢谢你这一年的每一次点开，我们继续去往 2028！",
+        yi: "今日宜：回顾一整年的闪光瞬间、迎接下一年"
+      }
+    };
+
+    const DAILY_MONDAY_QUOTES = [
+      "新的一周开始了，不用一下子做到满分，只要稳稳走好今天这一小步，彤彤就已经很棒啦。",
+      "周一总是有点难开机，没关系，允许自己慢半拍，下班后的晚风和我都在等你。",
+      "如果今天的工作或学习有点烦人，就把不开心先存进我这里，晚上我帮你清空。",
+      "周一特别提醒：记得喝温水、记得按时吃饭，也记得你一直被很认真地喜欢着。",
+      "慢慢来，今天不需要讨好任何人，只要照顾好自己的心情就足够满分了。"
+    ];
+
+    const DAILY_FRIDAY_QUOTES = [
+      "恭喜彤彤顺利通关这一周！把紧绷的肩膀放下来，今晚的自由和好心情全都属于你。",
+      "周五的晚风都带着甜味，这一周辛苦啦，周末我们一起把时间浪费在美好的事情上。",
+      "熬过忙碌的五天啦，今天允许自己什么都不想，痛痛快快放空、好好被宠爱。",
+      "周五快乐！不管这周顺不顺利，到今晚都画上句号，接下来只管轻松和开心。"
+    ];
+
+    const DAILY_WEEKEND_QUOTES = [
+      "周末的正确打开方式：睡到自然醒、晒晒太阳，把平日里赶掉的慢时光全都补回来。",
+      "今天没有闹钟和催促，愿彤彤被阳光温柔叫醒，过一个松弛又治愈的慢周末。",
+      "周末不用急着去打卡什么，哪怕只是并肩散步、发发呆，和你在一起的每一分钟都很珍贵。",
+      "偷得浮生半日闲，愿今天的云很软、风很轻，彤彤的心情比天气还要晴朗。"
+    ];
+
+    const DAILY_GENERAL_QUOTES = [
+      "普通的一天，因为想到彤彤，也悄悄发起了光。",
+      "世界上有很多喧嚣，但只要你想安静一会儿，我永远是你最安全的避风港。",
+      "今天也要记得多夸夸自己呀，你在我眼里一直都是闪闪发光的宝藏。",
+      "如果今天的天空有点灰，别担心，你眼睛里的光足够照亮一整天。",
+      "愿你今天遇见的都是善意，听见的都是好消息，走过的路都有温柔相伴。",
+      "不必每天都元气满满，偶尔想偷懒、想放空、想发呆，在我这里全都合理合法。",
+      "喜欢你的第 N 天：依然觉得你笑起来的样子，比世间任何风景都动人。",
+      "今天记得多喝水、少熬夜，别让小小的烦恼偷走你的好睡眠。",
+      "有些话不用等到节日才说——此时此刻，我也在很认真地想念彤彤。",
+      "生活偶尔会出难题，但别忘了，你从来不是一个人在答题，我一直都在你身旁。",
+      "愿今天的晚霞很温柔，刚好落在你下班回家的路上。",
+      "就算只是分享一杯好喝的饮品、一朵奇怪的云，只要对象是你，就都是头等大事。",
+      "今天的心情如果打不到 100 分，剩下的分数都由我的拥抱来帮你补齐。",
+      "慢一点也没关系，花有花期，你只要按着自己的节奏开心生长就好。",
+      "谢谢你让那么多原本平淡的周二、周三、周四，都变得值得期待。",
+      "如果今天有人让你不开心了，别怀疑自己，一定是对方的眼睛不够亮。",
+      "愿彤彤永远保有被小事点亮的能力，也永远拥有随时可以依靠的人。",
+      "今天份的秘密偏爱已送达：无论发生什么，我永远站在彤彤这一边。",
+      "把焦虑调小声一点，把快乐调大声一点，今天的你也值得被好好珍藏。",
+      "时间会带走很多东西，但带不走每一次想起你时心里泛起的暖意。",
+      "愿你今天走过的每一阵风，都替我轻轻拂去你的疲惫。",
+      "不需要成为完美的谁，现在的彤彤就已经是我心里最好的答案。",
+      "今天如果累了，就停下来听 30 秒八音盒吧，把节奏慢回最舒服的心跳。",
+      "世界很大、日子很长，幸好往后的春夏秋冬，都有你和我一起慢慢走。"
+    ];
+
+    const DAILY_YI_LIST = [
+      "今日宜：对自己温柔一点、早点休息",
+      "今日宜：抬头看看今天的天空与晚霞",
+      "今日宜：放下焦虑、允许自己慢半拍",
+      "今日宜：深呼吸三次、把开心留给自己",
+      "今日宜：按时吃饭、多喝一口温热的水",
+      "今日宜：给喜欢的人发一句无聊的小事",
+      "今日宜：听一首舒缓的歌、舒展一下肩膀",
+      "今日宜：原谅不完美、夸奖努力的自己"
+    ];
+
+    const MOOD_FIRST_AID = {
+      tired: {
+        tag: "☁ 情绪急救 · 有点累的时候",
+        glyph: "☁",
+        quotes: [
+          "辛苦啦彤彤，今天已经做得很够很好了。现在允许你把所有事情先放到一边，安心靠过来歇一会儿，剩下的交给我。",
+          "累的时候不用强撑着当大人，深吸一口气，喝口温水，今晚早点窝进被子里，明天太阳升起前一切都会变轻的。",
+          "你已经跑得很远啦，偶尔停在路边吹吹风不是退步，是在给自己充电。随时喊我，我陪你安静待着就好。"
+        ],
+        yi: "此刻宜：放下手机、舒展肩膀、什么都不想放空 10 分钟"
+      },
+      sad: {
+        tag: "🌙 情绪急救 · 受委屈的时候",
+        glyph: "🌙",
+        quotes: [
+          "不管发生了什么，先别急着反思自己——此刻我无条件站在彤彤这边。不讲道理，只心疼你，随时可以向我倒完所有委屈。",
+          "眼泪和坏情绪都不是软弱，憋着才最难受。来当一会儿我的小朋友吧，想吐槽、想发呆、想哭一会儿，我都在听。",
+          "世界偶尔会笨笨地撞痛你，但请永远记住：在我的小宇宙里，彤彤是被捧在手心、绝对值得被好好对待的人。"
+        ],
+        yi: "此刻宜：立刻发消息找我吐槽，不让委屈陪你过夜"
+      },
+      hug: {
+        tag: "♡ 情绪急救 · 想抱抱的时候",
+        glyph: "♥",
+        quotes: [
+          "隔着屏幕先送你一个蓄力 100% 的超大拥抱！把下巴靠在我肩上，听着心跳慢慢数到十，下次见面加倍补给你。",
+          "收到彤彤的「想抱抱」信号啦！不管现在隔着多少米，我的偏爱和怀抱永远 24 小时对你免预约开放。",
+          "如果此刻能瞬间移动就好了——但没关系，等下一次见面，什么话都不说，先结结实实抱够一整分钟。"
+        ],
+        yi: "此刻宜：截图发给我，立刻召唤专属拥抱与陪伴"
+      }
+    };
+
+    const dailyDateLabelEl = document.getElementById("daily-date-label");
+    const dailyDayBadgeEl = document.getElementById("daily-day-badge");
+    const dailyGlyphEl = document.getElementById("daily-glyph");
+    const dailySpecialTagEl = document.getElementById("daily-special-tag");
+    const dailyQuoteEl = document.getElementById("daily-quote");
+    const dailyYiLineEl = document.getElementById("daily-yi-line");
+    const moodChips = Array.from(document.querySelectorAll(".mood-chip"));
+
+    let currentDailyData = null;
+    let moodCycleCount = 0;
+
+    function computeTodayStarlightSlip() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const key = `${y}-${m}-${d}`;
+      const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+      const wd = now.getDay();
+      const dateStr = `${y}.${m}.${d} ${weekdays[wd]}`;
+
+      const startOfYear = new Date(y, 0, 0);
+      const dayOfYear = Math.floor((now - startOfYear) / 86400000);
+      const dayBadge = y === 2026 && m === "12" && d === "31"
+        ? "2026 跨年夜 · 序篇"
+        : `${y} · 第 ${String(dayOfYear).padStart(3, "0")} / 365 天`;
+
+      if (DAILY_SPECIAL_DATES[key]) {
+        const sp = DAILY_SPECIAL_DATES[key];
+        return { dateStr, dayBadge, tag: sp.tag, glyph: sp.glyph, quote: sp.quote, yi: sp.yi, fileDate: `${y}${m}${d}` };
+      }
+
+      const hash = (y * 397 + dayOfYear * 31) % 997;
+      let tag = "";
+      let glyph = "✦";
+      let quote = "";
+      if (wd === 1) {
+        tag = "☀ 周一打气签";
+        glyph = "☀";
+        quote = DAILY_MONDAY_QUOTES[hash % DAILY_MONDAY_QUOTES.length];
+      } else if (wd === 5) {
+        tag = "✦ 周五解压签";
+        glyph = "✧";
+        quote = DAILY_FRIDAY_QUOTES[hash % DAILY_FRIDAY_QUOTES.length];
+      } else if (wd === 0 || wd === 6) {
+        tag = "✿ 周末慢时光";
+        glyph = "✿";
+        quote = DAILY_WEEKEND_QUOTES[hash % DAILY_WEEKEND_QUOTES.length];
+      } else {
+        glyph = ["✦", "☾", "✧", "✿"][dayOfYear % 4];
+        quote = DAILY_GENERAL_QUOTES[hash % DAILY_GENERAL_QUOTES.length];
+      }
+      const yi = DAILY_YI_LIST[(dayOfYear + wd) % DAILY_YI_LIST.length];
+      return { dateStr, dayBadge, tag, glyph, quote, yi, fileDate: `${y}${m}${d}` };
+    }
+
+    function renderDailyCard(mode = "today") {
+      const todaySlip = computeTodayStarlightSlip();
+      let display = todaySlip;
+      if (mode !== "today" && MOOD_FIRST_AID[mode]) {
+        const aid = MOOD_FIRST_AID[mode];
+        const q = aid.quotes[moodCycleCount % aid.quotes.length];
+        moodCycleCount++;
+        display = {
+          dateStr: todaySlip.dateStr,
+          dayBadge: "随时陪伴 · 情绪急救",
+          tag: aid.tag,
+          glyph: aid.glyph,
+          quote: q,
+          yi: aid.yi,
+          fileDate: todaySlip.fileDate
+        };
+      }
+      currentDailyData = display;
+      dailyDateLabelEl.textContent = display.dateStr;
+      dailyDayBadgeEl.textContent = display.dayBadge;
+      dailyGlyphEl.textContent = display.glyph;
+      if (display.tag) {
+        dailySpecialTagEl.textContent = display.tag;
+        dailySpecialTagEl.style.display = "inline-block";
+      } else {
+        dailySpecialTagEl.style.display = "none";
+      }
+      dailyQuoteEl.textContent = display.quote;
+      dailyYiLineEl.textContent = display.yi;
+
+      moodChips.forEach((c) => c.classList.toggle("active", c.dataset.mood === mode));
+    }
+
+    document.getElementById("btn-daily").addEventListener("click", () => {
+      audioEngine.init();
+      audioEngine.playSparkleChime(true);
+      renderDailyCard("today");
+      openModal("daily-modal");
+    });
+
+    moodChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        audioEngine.init();
+        audioEngine.playSparkleChime(chip.dataset.mood === "hug");
+        renderDailyCard(chip.dataset.mood);
+      });
+    });
+
+    document.getElementById("btn-save-daily").addEventListener("click", () => {
+      if (!currentDailyData) return;
+      audioEngine.init();
+      audioEngine.playSparkleChime(true);
+      const off = document.createElement("canvas");
+      const W = 840;
+      const H = 1040;
+      off.width = W;
+      off.height = H;
+      const c = off.getContext("2d");
+
+      const bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#1c152b");
+      bg.addColorStop(0.55, "#241930");
+      bg.addColorStop(1, "#120f1c");
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      for (let i = 0; i < 65; i++) {
+        c.fillStyle = `rgba(255, 224, 158, ${0.14 + (i % 4) * 0.08})`;
+        c.beginPath();
+        c.arc((i * 157) % W, (i * 113) % H, (i % 3) + 0.7, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      c.strokeStyle = "rgba(244, 214, 148, 0.58)";
+      c.lineWidth = 2.5;
+      c.strokeRect(40, 40, W - 80, H - 80);
+      c.strokeStyle = "rgba(244, 214, 148, 0.22)";
+      c.lineWidth = 1.2;
+      c.strokeRect(52, 52, W - 104, H - 104);
+
+      c.textAlign = "center";
+      c.fillStyle = "#e6be74";
+      c.font = "600 20px 'PingFang SC', sans-serif";
+      c.fillText("2027 DAILY STARLIGHT · FOR TONGTONG", W / 2, 118);
+
+      c.fillStyle = "#dfd0bd";
+      c.font = "400 22px 'PingFang SC', sans-serif";
+      c.fillText(`${currentDailyData.dateStr}  ·  ${currentDailyData.dayBadge}`, W / 2, 168);
+
+      c.fillStyle = "#ffe39e";
+      c.font = "600 62px serif";
+      c.fillText(currentDailyData.glyph, W / 2, 275);
+
+      if (currentDailyData.tag) {
+        c.fillStyle = "#ffdce0";
+        c.font = "500 22px 'PingFang SC', sans-serif";
+        c.fillText(currentDailyData.tag, W / 2, 342);
+      }
+
+      // Centered wrapped daily quote
+      c.fillStyle = "#fff5e2";
+      c.font = "500 32px 'Songti SC', 'STSong', serif";
+      const chars = currentDailyData.quote;
+      const lines = [];
+      let line = "";
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (c.measureText(test).width > W - 200 && line.length > 0) {
+          lines.push(line);
+          line = chars[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      const startY = 470 - (lines.length * 52) / 2;
+      lines.forEach((ln, idx) => {
+        c.fillText(ln, W / 2, startY + idx * 58);
+      });
+
+      // Dashed divider & 今日宜
+      c.save();
+      c.setLineDash([7, 7]);
+      c.strokeStyle = "rgba(244, 214, 148, 0.35)";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(120, 790);
+      c.lineTo(W - 120, 790);
+      c.stroke();
+      c.restore();
+
+      c.fillStyle = "#ebd3a8";
+      c.font = "400 24px 'PingFang SC', sans-serif";
+      c.fillText(currentDailyData.yi, W / 2, 850);
+
+      c.fillStyle = "rgba(235, 212, 178, 0.72)";
+      c.font = "400 20px 'Songti SC', serif";
+      c.fillText(`— ${GIFT_CONFIG.senderSignature}`, W / 2, 926);
+
+      const link = document.createElement("a");
+      link.download = `2027-每日星光签-${currentDailyData.fileDate}-${GIFT_CONFIG.girlfriendName}.png`;
+      link.href = off.toDataURL("image/png");
+      link.click();
+    });
 
     /* =========================================================================
        SECRET BACKPLATE: 3D FLIP + INTERLOCKING BRASS CLOCKWORK GEARS
